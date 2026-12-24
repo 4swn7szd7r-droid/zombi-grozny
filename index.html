@@ -7,23 +7,25 @@
 <title>ZOMBI GROZNY</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:#f5f5f5;font-family:Arial,sans-serif}
-header{text-align:center;padding:30px 12px;background:linear-gradient(140deg,#211a0c,#080808)}
-h1{color:#d9b45b;letter-spacing:3px}
-.gold{color:#d9b45b}
-main{padding:18px;max-width:680px;margin:auto}
-h2{color:#d9b45b;font-size:21px}
-.menu,.cars{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{background:#171717;color:white;border:1px solid #80652d;border-radius:12px;padding:16px 8px;font-size:14px}
-button:active{background:#493a1c}
-.panel{background:#141414;border:1px solid #493a25;border-radius:14px;padding:14px;margin-bottom:12px}
-.car{font-size:38px;margin-bottom:8px}
-.price{color:#e2c16d;font-weight:bold}
-.buy{width:100%;margin-top:10px;background:#80652d}
-section{margin-top:25px}
+body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px 10px;background:linear-gradient(130deg,#28200e,#090909)}
+h1{color:#dfbd69;letter-spacing:3px}
+.gold{color:#dfbd69}
+main{max-width:680px;margin:auto;padding:16px}
+h2{color:#dfbd69}
+button{background:#191919;color:white;border:1px solid #80652d;border-radius:12px;padding:14px 9px;font-size:14px}
+button:active{background:#57451e}
+.menu,.tabs,.cars{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panel{background:#151515;border:1px solid #493b24;border-radius:15px;padding:15px;margin:12px 0}
 .hidden{display:none}
-.owner{border:1px solid #d5ad50;background:linear-gradient(140deg,#211a0c,#111)}
-.plate{display:inline-block;background:linear-gradient(90deg,#f7df8a,#a87920);color:#17100a;padding:7px 15px;border-radius:5px;font-weight:bold;letter-spacing:2px;margin:9px 0}
+section{margin-top:24px}
+.hero{background:radial-gradient(ellipse at center,#414141,#151515 60%,#080808);border:1px solid #8a713d;border-radius:18px;padding:22px 10px;text-align:center;overflow:hidden}
+.vehicle{font-size:100px;filter:drop-shadow(0 15px 9px #000);margin:18px 0}
+.plate{display:inline-block;background:linear-gradient(90deg,#f9e5a0,#a77b28);color:#17100a;padding:8px 22px;border-radius:5px;font-weight:bold;letter-spacing:3px}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.spec div{background:#1b1b1b;border-radius:10px;padding:12px;font-size:13px}
+.tiffany{color:#65d9c9}
+.carbon{background:repeating-linear-gradient(45deg,#111,#111 4px,#292929 4px,#292929 8px);padding:14px;border-radius:10px}
 footer{text-align:center;color:#888;padding:25px}
 </style>
 </head>
@@ -32,49 +34,77 @@ footer{text-align:center;color:#888;padding:25px}
 <h1>ZOMBI GROZNY</h1>
 <div class="gold">LUXURY LIFE • OWNER EDITION</div>
 <p>∞ ZM 👑 OWNER / PRESIDENT</p>
-<div class="gold">ЭКСКЛЮЗИВНЫЙ АККАУНТ ВЛАДЕЛЬЦА</div>
 </header>
 <main>
 <div class="panel" style="text-align:center">
 <div class="gold">ИГРОВОЙ БАЛАНС</div>
-<h2><span id="money">1000000</span> ZM</h2>
+<h2>1 000 000 ZM</h2>
 </div>
 
 <h2>ГЛАВНОЕ МЕНЮ</h2>
 <div class="menu">
-<button onclick="show('owner')">👑 Личный гараж OWNER</button>
+<button onclick="show('owner')">👑 Личный гараж</button>
 <button onclick="show('garage')">🚘 Мой гараж</button>
 <button onclick="show('showroom')">🏬 Автосалон</button>
 <button onclick="show('tuning')">🔧 Тюнинг</button>
 <button onclick="show('voice')">🎙️ Голосовой чат</button>
 <button onclick="show('business')">🏢 Мой бизнес</button>
 <button onclick="show('home')">🏰 Резиденция</button>
-<button onclick="show('security')">🛡️ Моя охрана</button>
+<button onclick="show('security')">🛡️ Охрана</button>
 <button onclick="show('group')">👥 Моя группа</button>
 </div>
 
 <section id="owner" class="hidden">
-<h2>👑 ЛИЧНЫЙ ГАРАЖ OWNER</h2>
-<div class="panel owner">
-<div class="car">🚙</div>
-<h3>Mercedes-Benz G 63 AMG 6.3</h3>
-<p class="gold">2026 • RESTYLING • OWNER EXCLUSIVE</p>
+<h2>👑 OWNER GARAGE</h2>
+<div class="hero">
+<div class="gold">EXCLUSIVE OWNER VEHICLE</div>
+<div class="vehicle" id="vehicle">🚙</div>
+<h2>Mercedes-Benz G 63 AMG 6.3</h2>
+<p class="gold">2026 RESTYLING</p>
 <div class="plate">ZOMBI</div>
-<p>Салон Tiffany • Карбон • Эксклюзивная комплектация</p>
-<span class="gold">СТОИМОСТЬ: БЕСПЛАТНО ДЛЯ OWNER</span>
 </div>
-<h2>🛡️ ЛИЧНЫЙ КОРТЕЖ</h2>
-<div id="escort"></div>
+
+<h2>ОСМОТР АВТОМОБИЛЯ</h2>
+<div class="tabs">
+<button onclick="view('body')">🚙 Кузов</button>
+<button onclick="view('interior')">🩵 Салон</button>
+<button onclick="view('wheels')">⚙️ Диски</button>
+<button onclick="view('details')">✨ Детали</button>
+</div>
+<div class="panel" id="detailsView">
+<h3 class="gold">КУЗОВ</h3>
+<p>Чёрный Mercedes G 63 AMG 6.3, рестайлинг 2026 года.</p>
+<p>Золотые номера ZOMBI.</p>
+</div>
+
+<h2>ХАРАКТЕРИСТИКИ</h2>
+<div class="spec">
+<div>Модель<br><b>G 63 AMG</b></div>
+<div>Год<br><b>2026</b></div>
+<div>Салон<br><b class="tiffany">Tiffany</b></div>
+<div>Отделка<br><b>Карбон</b></div>
+</div>
+<div class="panel owner">
+<h3 class="gold">OWNER EXCLUSIVE 👑</h3>
+Твой личный автомобиль. Бесплатно для владельца.
+</div>
 </section>
 
 <section id="garage" class="hidden">
 <h2>🚘 МОЙ ГАРАЖ</h2>
-<div id="mycars"></div>
+<div class="panel">Твой личный гараж OWNER и автомобили, приобретённые в автосалоне.</div>
 </section>
 
 <section id="showroom" class="hidden">
 <h2>🏬 АВТОСАЛОН</h2>
-<div class="cars" id="catalog"></div>
+<div class="cars">
+<div class="panel">🚘 Mercedes E-Class</div>
+<div class="panel">🏎️ BMW M5</div>
+<div class="panel">🚗 Toyota Camry</div>
+<div class="panel">🚙 Changan UNI-K</div>
+<div class="panel">🚗 VAZ 2107</div>
+<div class="panel">🚗 Lada Vesta</div>
+</div>
 </section>
 
 <section id="tuning" class="hidden">
@@ -83,76 +113,56 @@ footer{text-align:center;color:#888;padding:25px}
 </section>
 <section id="voice" class="hidden">
 <h2>🎙️ ГОЛОСОВОЙ ЧАТ</h2>
-<div class="panel">Комнаты и друзья. Онлайн-голосовой чат будет добавлен отдельно.</div>
+<div class="panel">Комнаты и друзья. Реальный голосовой чат подключим отдельно.</div>
 </section>
 <section id="business" class="hidden">
 <h2>🏢 МОЙ БИЗНЕС</h2>
 <div class="panel">Автосалон • Тюнинг-центр • Автомойка</div>
 </section>
 <section id="home" class="hidden">
-<h2>🏰 МОЯ РЕЗИДЕНЦИЯ</h2>
+<h2>🏰 РЕЗИДЕНЦИЯ</h2>
 <div class="panel">Личная резиденция OWNER 👑</div>
 </section>
 <section id="security" class="hidden">
-<h2>🛡️ МОЯ ОХРАНА</h2>
-<div class="panel">Пять Mercedes-Benz GLE 63 AMG в личном кортеже.</div>
+<h2>🛡️ ЛИЧНЫЙ КОРТЕЖ</h2>
+<div id="escort"></div>
 </section>
 <section id="group" class="hidden">
 <h2>👥 МОЯ ГРУППА</h2>
-<div class="panel">Управление участниками и друзьями.</div>
+<div class="panel">Управление друзьями и участниками.</div>
 </section>
 </main>
 <footer>ZOMBI GROZNY • OWNER EDITION</footer>
 
 <script>
-let money=1000000;
-let cars=[];
-const plates=["К001РА95","К095РА95","К013РА95","О001ХР95","О095ХР95"];
-const catalog=[
-["Mercedes-Benz E-Class","🚘",180000],
-["Mercedes-Benz C-Class","🚘",140000],
-["BMW M5","🏎️",250000],
-["BMW X5","🚙",210000],
-["Toyota Camry","🚗",120000],
-["VAZ 2107","🚗",35000],
-["Lada Vesta","🚗",65000],
-["Changan UNI-K","🚙",160000]
-];
-
 function show(id){
 document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
 document.getElementById(id).classList.remove("hidden");
 }
-function render(){
-document.getElementById("money").textContent=money.toLocaleString("ru-RU");
-document.getElementById("catalog").innerHTML=catalog.map((c,i)=>`
-<div class="panel">
-<div class="car">${c[1]}</div>
-<strong>${c[0]}</strong>
-<p class="price">${c[2].toLocaleString("ru-RU")} ZM</p>
-<button class="buy" onclick="buy(${i})">КУПИТЬ</button>
-</div>`).join("");
-document.getElementById("mycars").innerHTML=cars.length
-?cars.map(c=>`<div class="panel">🚘 ${c}</div>`).join("")
-:"Твой обычный гараж пока пуст.";
+function view(type){
+let box=document.getElementById("detailsView");
+if(type==="body"){
+box.innerHTML="<h3 class='gold'>КУЗОВ</h3><div class='vehicle'>🚙</div><p>Чёрный кузов G 63 AMG 2026. Золотые номера ZOMBI.</p>";
+}
+if(type==="interior"){
+box.innerHTML="<h3 class='tiffany'>САЛОН TIFFANY</h3><div class='vehicle'>🩵</div><p>Бирюзовая кожа, карбоновые вставки и атмосферная подсветка.</p><div class='carbon'>КАРБОНОВАЯ ОТДЕЛКА</div>";
+}
+if(type==="wheels"){
+box.innerHTML="<h3 class='gold'>ДИСКИ</h3><div class='vehicle'>⚙️</div><p>Спортивные AMG-диски. Настройка внешнего вида будет расширена.</p>";
+}
+if(type==="details"){
+box.innerHTML="<h3 class='gold'>ДЕТАЛИ</h3><p>AMG • Карбон • Tiffany • Золотые номера ZOMBI.</p>";
+}
+}
+const plates=["К001РА95","К095РА95","К013РА95","О001ХР95","О095ХР95"];
 document.getElementById("escort").innerHTML=plates.map((p,i)=>`
-<div class="panel owner">
-<div class="car">🚙</div>
-<strong>Mercedes-Benz GLE 63 AMG</strong>
+<div class="panel">
+<div class="vehicle">🚙</div>
+<b>Mercedes-Benz GLE 63 AMG</b>
 <p class="gold">ОХРАНА №${i+1}</p>
 <div class="plate">${p}</div>
-<p>Синие и красные декоративные стробоскопы • Hazard 7007 • звук волка</p>
+<p>Сине-красные декоративные огни • Hazard 7007 • звук волка</p>
 </div>`).join("");
-}
-function buy(i){
-let c=catalog[i];
-if(money<c[2]){alert("Недостаточно игровых денег!");return;}
-money-=c[2];
-cars.push(c[0]);
-render();
-alert("Машина куплена и добавлена в гараж!");
-}
-render();
 </script>
 </body>
 </html>
