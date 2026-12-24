@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>ZOMBI GROZNY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#f5f0e5;font-family:Arial,sans-serif}
+header{padding:27px 20px;background:linear-gradient(130deg,#292012,#090909);border-bottom:1px solid #80652b}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:#dfbb66}
+.sub{font-size:10px;letter-spacing:4px;color:#a99770;margin-top:6px}
+.profile{margin:17px;padding:17px;border:1px solid #80652b;border-radius:15px;background:#17140f}
+.profile b{color:#e7c46d;font-size:17px}
+.profile p{font-size:12px;color:#aaa;margin:8px 0 0}
+.balance{float:right;color:#e7c46d}
+main{padding:0 17px 30px}
+h2{font-size:13px;letter-spacing:2px;color:#d6b45e;margin:25px 2px 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tile{min-height:112px;text-align:left;padding:15px 12px;border:1px solid #413723;border-radius:14px;background:linear-gradient(145deg,#211e17,#111);color:white}
+.tile:active{border-color:#e1bd67}
+.emoji{display:block;font-size:25px;margin-bottom:12px}
+.tile b{font-size:14px}
+.tile small{display:block;color:#a59b89;margin-top:6px;font-size:11px}
+.panel{display:none;margin-top:15px;padding:17px;border:1px solid #67522b;border-radius:15px;background:#15130f}
+.panel h3{margin:0 0 14px;color:#e4c16c}
+.panel p{font-size:13px;line-height:1.6;color:#c5bdad}
+.car{padding:14px;margin:10px 0;background:#211e17;border:1px solid #554629;border-radius:12px}
+.car b{color:#e7c36e}
+.action{padding:11px 15px;border:0;border-radius:9px;background:#c9a653;color:#17130a;font-weight:bold;margin:5px 3px}
+.back{background:#302a1d;color:#e7c36e;margin-top:18px}
+footer{text-align:center;color:#716b60;font-size:10px;padding:22px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ZOMBI GROZNY</div>
+<div class="sub">LUXURY LIFE • OWNER EDITION</div>
+</header>
+<div class="profile">
+<span class="balance">∞ ZM</span>
+<b>👑 OWNER / PRESIDENT</b>
+<p>Эксклюзивный аккаунт владельца</p>
+</div>
+<main>
+<div id="home">
+<h2>ГЛАВНОЕ МЕНЮ</h2>
+<div class="grid">
+<button class="tile" onclick="openPage('garage')"><span class="emoji">🚘</span><b>Мой гараж</b><small>Личные автомобили</small></button>
+<button class="tile" onclick="openPage('tuning')"><span class="emoji">🔧</span><b>Тюнинг</b><small>Диски, карбон, стиль</small></button>
+<button class="tile" onclick="openPage('voice')"><span class="emoji">🎙️</span><b>Голосовой чат</b><small>Комнаты и друзья</small></button>
+<button class="tile" onclick="openPage('business')"><span class="emoji">🏢</span><b>Мой бизнес</b><small>Компании и доход</small></button>
+<button class="tile" onclick="openPage('residence')"><span class="emoji">🏰</span><b>Резиденция</b><small>Личный дом</small></button>
+<button class="tile" onclick="openPage('security')"><span class="emoji">🛡️</span><b>Моя охрана</b><small>Личный кортеж</small></button>
+<button class="tile" onclick="openPage('group')"><span class="emoji">👥</span><b>Моя группа</b><small>Друзья и участники</small></button>
+</div>
+</div>
+
+<section class="panel" id="garage">
+<h3>🚘 ГАРАЖ OWNER</h3>
+<div class="car"><b>Mercedes-Benz G 63 AMG 6.3</b><p>Рестайлинг 2026</p><p>Золотой номер: ZOMBI</p><p>Салон Tiffany • Карбон</p></div>
+<div class="car"><b>Mercedes-Benz GLE 63 AMG</b><p>Пять автомобилей личной охраны</p></div>
+</section>
+
+<section class="panel" id="tuning">
+<h3>🔧 ЦЕНТР ТЮНИНГА</h3>
+<p>Выбирай категорию улучшений:</p>
+<button class="action" onclick="notice('Диски')">Диски</button>
+<button class="action" onclick="notice('Тонировка')">Тонировка</button>
+<button class="action" onclick="notice('Карбон')">Карбон</button>
+<button class="action" onclick="notice('Пневма')">Пневма</button>
+<button class="action" onclick="notice('Оптика')">Оптика</button>
+</section>
+
+<section class="panel" id="voice">
+<h3>🎙️ ГОЛОСОВЫЕ КОМНАТЫ</h3>
+<p>Здесь будут комнаты общения, друзья и голосовые беседы.</p>
+<button class="action" onclick="notice('Голосовой чат пока демонстрационный. Онлайн подключим отдельно.')">Создать комнату</button>
+</section>
+
+<section class="panel" id="business">
+<h3>🏢 МОЙ БИЗНЕС</h3>
+<div class="car">Автосалон — продажа автомобилей</div>
+<div class="car">Тюнинг-центр — работа мастеров</div>
+<div class="car">Автомойка — сотрудники и заказы</div>
+</section>
+
+<section class="panel" id="residence">
+<h3>🏰 ПРЕЗИДЕНТСКАЯ РЕЗИДЕНЦИЯ</h3>
+<p>Личный кабинет OWNER. Гардероб, кабинет президента и управление резиденцией.</p>
+</section>
+
+<section class="panel" id="security">
+<h3>🛡️ ЛИЧНАЯ ОХРАНА</h3>
+<div id="guards"></div>
+</section>
+
+<section class="panel" id="group">
+<h3>👥 МОЯ ГРУППА</h3>
+<p>Участники, друзья, приглашения и управление составом группы.</p>
+<button class="action" onclick="notice('Приглашения появятся в онлайн-версии')">Пригласить</button>
+</section>
+
+<button id="back" class="action back" style="display:none" onclick="goHome()">← Главное меню</button>
+</main>
+<footer>ZOMBI GROZNY © OWNER EDITION</footer>
+<script>
+const plates=['К001РА95','К095РА95','К013РА95','О001ХР95','О095ХР95'];
+document.getElementById('guards').innerHTML=plates.map((p,i)=>
+'<div class="car"><b>Mercedes-Benz GLE 63 AMG №'+(i+1)+'</b><p>Номер: '+p+'</p><p>Декоративные огни • Кортеж OWNER</p></div>'
+).join('');
+function openPage(id){
+document.getElementById('home').style.display='none';
+document.querySelectorAll('.panel').forEach(p=>p.style.display='none');
+document.getElementById(id).style.display='block';
+document.getElementById('back').style.display='inline-block';
+window.scrollTo(0,0);
+}
+function goHome(){
+document.querySelectorAll('.panel').forEach(p=>p.style.display='none');
+document.getElementById('home').style.display='block';
+document.getElementById('back').style.display='none';
+window.scrollTo(0,0);
+}
+function notice(s){alert(s+' — скоро появится в игре!')}
+</script>
+</body>
+</html>
