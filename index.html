@@ -3,29 +3,38 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZOMBI GROZNY</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:25px 10px;background:linear-gradient(130deg,#28200e,#090909)}
-h1{color:#dfbd69;letter-spacing:3px}
-.gold{color:#dfbd69}
+header{text-align:center;padding:24px 10px;background:linear-gradient(130deg,#30230b,#080808)}
+h1,h2{color:#dfbd69}
+h1{letter-spacing:3px}
 main{max-width:680px;margin:auto;padding:16px}
-h2{color:#dfbd69}
-button{background:#191919;color:white;border:1px solid #80652d;border-radius:12px;padding:14px 9px;font-size:14px}
-button:active{background:#57451e}
-.menu,.tabs,.cars{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.panel{background:#151515;border:1px solid #493b24;border-radius:15px;padding:15px;margin:12px 0}
-.hidden{display:none}
+.gold{color:#dfbd69}
+.menu,.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{background:#191919;color:white;border:1px solid #80652d;border-radius:12px;padding:14px 8px;font-size:14px}
+button:active{background:#55421d}
+.panel{background:#151515;border:1px solid #493b24;border-radius:14px;padding:14px;margin:12px 0}
 section{margin-top:24px}
-.hero{background:radial-gradient(ellipse at center,#414141,#151515 60%,#080808);border:1px solid #8a713d;border-radius:18px;padding:22px 10px;text-align:center;overflow:hidden}
-.vehicle{font-size:100px;filter:drop-shadow(0 15px 9px #000);margin:18px 0}
+.hidden{display:none}
+.hero{background:radial-gradient(ellipse,#383838,#111 65%,#080808);padding:20px 10px;border:1px solid #a17d35;border-radius:16px;text-align:center}
+.vehicle{font-size:90px;margin:15px}
 .plate{display:inline-block;background:linear-gradient(90deg,#f9e5a0,#a77b28);color:#17100a;padding:8px 22px;border-radius:5px;font-weight:bold;letter-spacing:3px}
-.spec{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.spec div{background:#1b1b1b;border-radius:10px;padding:12px;font-size:13px}
-.tiffany{color:#65d9c9}
-.carbon{background:repeating-linear-gradient(45deg,#111,#111 4px,#292929 4px,#292929 8px);padding:14px;border-radius:10px}
+.status{color:#aaa;font-size:12px}
+.lightbox{display:flex;justify-content:center;align-items:center;gap:5px;margin:12px 0;flex-wrap:wrap}
+.led{width:12px;height:12px;border-radius:50%;background:#303030;border:1px solid #555}
+.led.red.on{background:#ff2525;box-shadow:0 0 12px #f22}
+.led.blue.on{background:#218cff;box-shadow:0 0 12px #28f}
+.roof{display:flex;justify-content:center;gap:12px;margin:12px}
+.bar{width:85px;height:12px;border-radius:5px;background:#292929}
+.bar.red.on{background:#ff2222;box-shadow:0 0 15px red}
+.bar.blue.on{background:#168cff;box-shadow:0 0 15px blue}
+.control{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.control button{min-width:76px}
+.on{border-color:#d6b254;color:#e5c46e}
+.tint{background:#050505;color:#aaa;border:1px solid #555;padding:12px;border-radius:10px}
 footer{text-align:center;color:#888;padding:25px}
 </style>
 </head>
@@ -36,11 +45,6 @@ footer{text-align:center;color:#888;padding:25px}
 <p>∞ ZM 👑 OWNER / PRESIDENT</p>
 </header>
 <main>
-<div class="panel" style="text-align:center">
-<div class="gold">ИГРОВОЙ БАЛАНС</div>
-<h2>1 000 000 ZM</h2>
-</div>
-
 <h2>ГЛАВНОЕ МЕНЮ</h2>
 <div class="menu">
 <button onclick="show('owner')">👑 Личный гараж</button>
@@ -58,62 +62,91 @@ footer{text-align:center;color:#888;padding:25px}
 <h2>👑 OWNER GARAGE</h2>
 <div class="hero">
 <div class="gold">EXCLUSIVE OWNER VEHICLE</div>
-<div class="vehicle" id="vehicle">🚙</div>
+<div class="vehicle">🚙</div>
 <h2>Mercedes-Benz G 63 AMG 6.3</h2>
 <p class="gold">2026 RESTYLING</p>
 <div class="plate">ZOMBI</div>
+<p>Чёрный кузов • Tiffany • Карбон</p>
+<div class="tint">ТОНИРОВКА: 100%</div>
+<p class="gold">HAZARD • OWNER EDITION</p>
 </div>
 
-<h2>ОСМОТР АВТОМОБИЛЯ</h2>
-<div class="tabs">
-<button onclick="view('body')">🚙 Кузов</button>
-<button onclick="view('interior')">🩵 Салон</button>
-<button onclick="view('wheels')">⚙️ Диски</button>
-<button onclick="view('details')">✨ Детали</button>
+<h2>🚨 УПРАВЛЕНИЕ СВЕТОМ</h2>
+<div class="panel">
+<div class="control">
+<strong>Все световые эффекты</strong>
+<button id="allBtn" onclick="toggleAll()">ВКЛЮЧИТЬ ВСЁ</button>
 </div>
-<div class="panel" id="detailsView">
-<h3 class="gold">КУЗОВ</h3>
-<p>Чёрный Mercedes G 63 AMG 6.3, рестайлинг 2026 года.</p>
-<p>Золотые номера ZOMBI.</p>
+<p class="status">Управление декоративными игровыми огнями</p>
 </div>
 
-<h2>ХАРАКТЕРИСТИКИ</h2>
-<div class="spec">
-<div>Модель<br><b>G 63 AMG</b></div>
-<div>Год<br><b>2026</b></div>
-<div>Салон<br><b class="tiffany">Tiffany</b></div>
-<div>Отделка<br><b>Карбон</b></div>
+<div class="panel">
+<h3>🔴 Передняя решётка и губа</h3>
+<p class="status">20 огней • красный и синий</p>
+<div class="lightbox" id="frontLights"></div>
+<div class="control">
+<span>Передние огни</span>
+<button onclick="toggleGroup('front') " id="frontBtn">ВЫКЛ</button>
 </div>
-<div class="panel owner">
-<h3 class="gold">OWNER EXCLUSIVE 👑</h3>
-Твой личный автомобиль. Бесплатно для владельца.
+</div>
+
+<div class="panel">
+<h3>Боковые пороги</h3>
+<p class="status">4 огня слева и 4 справа</p>
+<div class="lightbox" id="sideLights"></div>
+<div class="control">
+<span>Огни порогов</span>
+<button onclick="toggleGroup('side')" id="sideBtn">ВЫКЛ</button>
+</div>
+</div>
+
+<div class="panel">
+<h3>Задняя часть</h3>
+<p class="status">4 огня: верх и низ</p>
+<div class="lightbox" id="rearLights"></div>
+<div class="control">
+<span>Задние огни</span>
+<button onclick="toggleGroup('rear')" id="rearBtn">ВЫКЛ</button>
+</div>
+</div>
+
+<div class="panel">
+<h3>Крыша • две балки</h3>
+<div class="roof">
+<div class="bar red" id="redBar"></div>
+<div class="bar blue" id="blueBar"></div>
+</div>
+<div class="control">
+<span>Балки крыши</span>
+<button onclick="toggleGroup('roof')" id="roofBtn">ВЫКЛ</button>
+</div>
+</div>
+
+<div class="panel">
+<h3>📡 Антенна Hazard</h3>
+<div class="control">
+<span>Маленькая антенна</span>
+<button onclick="toggleGroup('antenna')" id="antennaBtn">ВЫКЛ</button>
+</div>
+<p id="antennaText" class="status">Антенна выключена</p>
 </div>
 </section>
 
 <section id="garage" class="hidden">
 <h2>🚘 МОЙ ГАРАЖ</h2>
-<div class="panel">Твой личный гараж OWNER и автомобили, приобретённые в автосалоне.</div>
+<div class="panel">Личные автомобили OWNER и автомобили из автосалона.</div>
 </section>
-
 <section id="showroom" class="hidden">
 <h2>🏬 АВТОСАЛОН</h2>
-<div class="cars">
-<div class="panel">🚘 Mercedes E-Class</div>
-<div class="panel">🏎️ BMW M5</div>
-<div class="panel">🚗 Toyota Camry</div>
-<div class="panel">🚙 Changan UNI-K</div>
-<div class="panel">🚗 VAZ 2107</div>
-<div class="panel">🚗 Lada Vesta</div>
-</div>
+<div class="panel">Mercedes • BMW • Camry • VAZ • Lada • Changan</div>
 </section>
-
 <section id="tuning" class="hidden">
 <h2>🔧 ТЮНИНГ</h2>
 <div class="panel">Диски • Тонировка • Карбон • Фары • Пневма</div>
 </section>
 <section id="voice" class="hidden">
 <h2>🎙️ ГОЛОСОВОЙ ЧАТ</h2>
-<div class="panel">Комнаты и друзья. Реальный голосовой чат подключим отдельно.</div>
+<div class="panel">Комнаты и друзья. Онлайн-чат подключим отдельно.</div>
 </section>
 <section id="business" class="hidden">
 <h2>🏢 МОЙ БИЗНЕС</h2>
@@ -124,45 +157,80 @@ footer{text-align:center;color:#888;padding:25px}
 <div class="panel">Личная резиденция OWNER 👑</div>
 </section>
 <section id="security" class="hidden">
-<h2>🛡️ ЛИЧНЫЙ КОРТЕЖ</h2>
+<h2>🛡️ МОЙ КОРТЕЖ</h2>
 <div id="escort"></div>
 </section>
 <section id="group" class="hidden">
 <h2>👥 МОЯ ГРУППА</h2>
-<div class="panel">Управление друзьями и участниками.</div>
+<div class="panel">Друзья и участники.</div>
 </section>
 </main>
 <footer>ZOMBI GROZNY • OWNER EDITION</footer>
 
 <script>
+const states={front:false,side:false,rear:false,roof:false,antenna:false};
+
 function show(id){
 document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
 document.getElementById(id).classList.remove("hidden");
 }
-function view(type){
-let box=document.getElementById("detailsView");
-if(type==="body"){
-box.innerHTML="<h3 class='gold'>КУЗОВ</h3><div class='vehicle'>🚙</div><p>Чёрный кузов G 63 AMG 2026. Золотые номера ZOMBI.</p>";
-}
-if(type==="interior"){
-box.innerHTML="<h3 class='tiffany'>САЛОН TIFFANY</h3><div class='vehicle'>🩵</div><p>Бирюзовая кожа, карбоновые вставки и атмосферная подсветка.</p><div class='carbon'>КАРБОНОВАЯ ОТДЕЛКА</div>";
-}
-if(type==="wheels"){
-box.innerHTML="<h3 class='gold'>ДИСКИ</h3><div class='vehicle'>⚙️</div><p>Спортивные AMG-диски. Настройка внешнего вида будет расширена.</p>";
-}
-if(type==="details"){
-box.innerHTML="<h3 class='gold'>ДЕТАЛИ</h3><p>AMG • Карбон • Tiffany • Золотые номера ZOMBI.</p>";
+
+function makeLights(id,count){
+const box=document.getElementById(id);
+for(let i=0;i<count;i++){
+let led=document.createElement("span");
+led.className="led "+(i%2===0?"red":"blue");
+box.appendChild(led);
 }
 }
+makeLights("frontLights",20);
+makeLights("sideLights",8);
+makeLights("rearLights",4);
+
+function paint(){
+["front","side","rear"].forEach(group=>{
+let box=document.getElementById(
+group==="front"?"frontLights":
+group==="side"?"sideLights":"rearLights");
+box.querySelectorAll(".led").forEach(el=>{
+el.classList.toggle("on",states[group]);
+});
+document.getElementById(group+"Btn").textContent=
+states[group]?"ВКЛ":"ВЫКЛ";
+document.getElementById(group+"Btn").classList.toggle("on",states[group]);
+});
+document.getElementById("redBar").classList.toggle("on",states.roof);
+document.getElementById("blueBar").classList.toggle("on",states.roof);
+document.getElementById("roofBtn").textContent=states.roof?"ВКЛ":"ВЫКЛ";
+document.getElementById("antennaBtn").textContent=states.antenna?"ВКЛ":"ВЫКЛ";
+document.getElementById("antennaText").textContent=
+states.antenna?"Антенна Hazard активна":"Антенна выключена";
+document.getElementById("roofBtn").classList.toggle("on",states.roof);
+document.getElementById("antennaBtn").classList.toggle("on",states.antenna);
+let all=Object.values(states).every(Boolean);
+document.getElementById("allBtn").textContent=all?"ВЫКЛЮЧИТЬ ВСЁ":"ВКЛЮЧИТЬ ВСЁ";
+document.getElementById("allBtn").classList.toggle("on",all);
+}
+
+function toggleGroup(group){
+states[group]=!states[group];
+paint();
+}
+function toggleAll(){
+let next=!Object.values(states).every(Boolean);
+Object.keys(states).forEach(k=>states[k]=next);
+paint();
+}
+
 const plates=["К001РА95","К095РА95","К013РА95","О001ХР95","О095ХР95"];
 document.getElementById("escort").innerHTML=plates.map((p,i)=>`
 <div class="panel">
-<div class="vehicle">🚙</div>
-<b>Mercedes-Benz GLE 63 AMG</b>
+<h3>Mercedes-Benz GLE 63 AMG</h3>
 <p class="gold">ОХРАНА №${i+1}</p>
 <div class="plate">${p}</div>
-<p>Сине-красные декоративные огни • Hazard 7007 • звук волка</p>
+<p>Декоративные игровые световые эффекты • Hazard 7007</p>
 </div>`).join("");
+paint();
 </script>
 </body>
 </html>
