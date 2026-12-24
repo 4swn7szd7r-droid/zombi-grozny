@@ -4,233 +4,225 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZOMBI GROZNY</title>
+<title>ZOMBI GROZNY 3D</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:24px 10px;background:linear-gradient(130deg,#30230b,#080808)}
-h1,h2{color:#dfbd69}
-h1{letter-spacing:3px}
-main{max-width:680px;margin:auto;padding:16px}
+body{margin:0;background:#080808;color:white;font-family:Arial}
+header{text-align:center;padding:20px;background:#17130a}
+h1{color:#dfbd69;letter-spacing:3px}
+main{max-width:700px;margin:auto;padding:14px}
+h2{color:#dfbd69}
+.panel{background:#151515;border:1px solid #594625;border-radius:15px;padding:14px;margin:12px 0}
+#scene{height:390px;width:100%;background:radial-gradient(#383838,#090909);border-radius:14px;overflow:hidden}
+button{background:#171717;color:white;border:1px solid #a17d35;padding:13px;border-radius:10px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+p{color:#ccc}
 .gold{color:#dfbd69}
-.menu,.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{background:#191919;color:white;border:1px solid #80652d;border-radius:12px;padding:14px 8px;font-size:14px}
-button:active{background:#55421d}
-.panel{background:#151515;border:1px solid #493b24;border-radius:14px;padding:14px;margin:12px 0}
-section{margin-top:24px}
-.hidden{display:none}
-.hero{background:radial-gradient(ellipse,#383838,#111 65%,#080808);padding:20px 10px;border:1px solid #a17d35;border-radius:16px;text-align:center}
-.vehicle{font-size:90px;margin:15px}
-.plate{display:inline-block;background:linear-gradient(90deg,#f9e5a0,#a77b28);color:#17100a;padding:8px 22px;border-radius:5px;font-weight:bold;letter-spacing:3px}
-.status{color:#aaa;font-size:12px}
-.lightbox{display:flex;justify-content:center;align-items:center;gap:5px;margin:12px 0;flex-wrap:wrap}
-.led{width:12px;height:12px;border-radius:50%;background:#303030;border:1px solid #555}
-.led.red.on{background:#ff2525;box-shadow:0 0 12px #f22}
-.led.blue.on{background:#218cff;box-shadow:0 0 12px #28f}
-.roof{display:flex;justify-content:center;gap:12px;margin:12px}
-.bar{width:85px;height:12px;border-radius:5px;background:#292929}
-.bar.red.on{background:#ff2222;box-shadow:0 0 15px red}
-.bar.blue.on{background:#168cff;box-shadow:0 0 15px blue}
-.control{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.control button{min-width:76px}
-.on{border-color:#d6b254;color:#e5c46e}
-.tint{background:#050505;color:#aaa;border:1px solid #555;padding:12px;border-radius:10px}
-footer{text-align:center;color:#888;padding:25px}
 </style>
 </head>
 <body>
 <header>
 <h1>ZOMBI GROZNY</h1>
-<div class="gold">LUXURY LIFE • OWNER EDITION</div>
-<p>∞ ZM 👑 OWNER / PRESIDENT</p>
+<div class="gold">OWNER 3D GARAGE 👑</div>
 </header>
 <main>
-<h2>ГЛАВНОЕ МЕНЮ</h2>
-<div class="menu">
-<button onclick="show('owner')">👑 Личный гараж</button>
-<button onclick="show('garage')">🚘 Мой гараж</button>
-<button onclick="show('showroom')">🏬 Автосалон</button>
-<button onclick="show('tuning')">🔧 Тюнинг</button>
-<button onclick="show('voice')">🎙️ Голосовой чат</button>
-<button onclick="show('business')">🏢 Мой бизнес</button>
-<button onclick="show('home')">🏰 Резиденция</button>
-<button onclick="show('security')">🛡️ Охрана</button>
-<button onclick="show('group')">👥 Моя группа</button>
-</div>
-
-<section id="owner" class="hidden">
-<h2>👑 OWNER GARAGE</h2>
-<div class="hero">
-<div class="gold">EXCLUSIVE OWNER VEHICLE</div>
-<div class="vehicle">🚙</div>
 <h2>Mercedes-Benz G 63 AMG 6.3</h2>
-<p class="gold">2026 RESTYLING</p>
-<div class="plate">ZOMBI</div>
-<p>Чёрный кузов • Tiffany • Карбон</p>
-<div class="tint">ТОНИРОВКА: 100%</div>
-<p class="gold">HAZARD • OWNER EDITION</p>
-</div>
-
-<h2>🚨 УПРАВЛЕНИЕ СВЕТОМ</h2>
 <div class="panel">
-<div class="control">
-<strong>Все световые эффекты</strong>
-<button id="allBtn" onclick="toggleAll()">ВКЛЮЧИТЬ ВСЁ</button>
+<div id="scene"></div>
+<p class="gold">2026 RESTYLING • BLACK EDITION</p>
+<p>Проводи пальцем по машине, чтобы вращать её.</p>
+<div style="text-align:center">
+<strong class="gold">ZOMBI</strong>
 </div>
-<p class="status">Управление декоративными игровыми огнями</p>
 </div>
 
+<h2>УПРАВЛЕНИЕ</h2>
+<div class="panel controls">
+<button onclick="toggleLights()">🚨 Огни ON / OFF</button>
+<button onclick="toggleRoof()">🔴🔵 Балки крыши</button>
+<button onclick="changeView(0)">Вид спереди</button>
+<button onclick="changeView(1)">Вид сбоку</button>
+<button onclick="changeView(2)">Вид сзади</button>
+<button onclick="changeView(3)">Вид сверху</button>
+</div>
+
+<h2>КОМПЛЕКТАЦИЯ OWNER</h2>
 <div class="panel">
-<h3>🔴 Передняя решётка и губа</h3>
-<p class="status">20 огней • красный и синий</p>
-<div class="lightbox" id="frontLights"></div>
-<div class="control">
-<span>Передние огни</span>
-<button onclick="toggleGroup('front') " id="frontBtn">ВЫКЛ</button>
+<p>🩵 Салон Tiffany</p>
+<p>⬛ Карбон</p>
+<p>🌑 Тонировка 100%</p>
+<p>📡 Антенна Hazard</p>
+<p>🚨 Передние, боковые и задние игровые огни</p>
+<p class="gold">Золотые номера ZOMBI</p>
 </div>
-</div>
-
-<div class="panel">
-<h3>Боковые пороги</h3>
-<p class="status">4 огня слева и 4 справа</p>
-<div class="lightbox" id="sideLights"></div>
-<div class="control">
-<span>Огни порогов</span>
-<button onclick="toggleGroup('side')" id="sideBtn">ВЫКЛ</button>
-</div>
-</div>
-
-<div class="panel">
-<h3>Задняя часть</h3>
-<p class="status">4 огня: верх и низ</p>
-<div class="lightbox" id="rearLights"></div>
-<div class="control">
-<span>Задние огни</span>
-<button onclick="toggleGroup('rear')" id="rearBtn">ВЫКЛ</button>
-</div>
-</div>
-
-<div class="panel">
-<h3>Крыша • две балки</h3>
-<div class="roof">
-<div class="bar red" id="redBar"></div>
-<div class="bar blue" id="blueBar"></div>
-</div>
-<div class="control">
-<span>Балки крыши</span>
-<button onclick="toggleGroup('roof')" id="roofBtn">ВЫКЛ</button>
-</div>
-</div>
-
-<div class="panel">
-<h3>📡 Антенна Hazard</h3>
-<div class="control">
-<span>Маленькая антенна</span>
-<button onclick="toggleGroup('antenna')" id="antennaBtn">ВЫКЛ</button>
-</div>
-<p id="antennaText" class="status">Антенна выключена</p>
-</div>
-</section>
-
-<section id="garage" class="hidden">
-<h2>🚘 МОЙ ГАРАЖ</h2>
-<div class="panel">Личные автомобили OWNER и автомобили из автосалона.</div>
-</section>
-<section id="showroom" class="hidden">
-<h2>🏬 АВТОСАЛОН</h2>
-<div class="panel">Mercedes • BMW • Camry • VAZ • Lada • Changan</div>
-</section>
-<section id="tuning" class="hidden">
-<h2>🔧 ТЮНИНГ</h2>
-<div class="panel">Диски • Тонировка • Карбон • Фары • Пневма</div>
-</section>
-<section id="voice" class="hidden">
-<h2>🎙️ ГОЛОСОВОЙ ЧАТ</h2>
-<div class="panel">Комнаты и друзья. Онлайн-чат подключим отдельно.</div>
-</section>
-<section id="business" class="hidden">
-<h2>🏢 МОЙ БИЗНЕС</h2>
-<div class="panel">Автосалон • Тюнинг-центр • Автомойка</div>
-</section>
-<section id="home" class="hidden">
-<h2>🏰 РЕЗИДЕНЦИЯ</h2>
-<div class="panel">Личная резиденция OWNER 👑</div>
-</section>
-<section id="security" class="hidden">
-<h2>🛡️ МОЙ КОРТЕЖ</h2>
-<div id="escort"></div>
-</section>
-<section id="group" class="hidden">
-<h2>👥 МОЯ ГРУППА</h2>
-<div class="panel">Друзья и участники.</div>
-</section>
 </main>
-<footer>ZOMBI GROZNY • OWNER EDITION</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
-const states={front:false,side:false,rear:false,roof:false,antenna:false};
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x111111);
+scene.fog=new THREE.Fog(0x111111,12,30);
 
-function show(id){
-document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
-}
+const camera=new THREE.PerspectiveCamera(45,1,0.1,100);
+camera.position.set(7,4,8);
 
-function makeLights(id,count){
-const box=document.getElementById(id);
-for(let i=0;i<count;i++){
-let led=document.createElement("span");
-led.className="led "+(i%2===0?"red":"blue");
-box.appendChild(led);
-}
-}
-makeLights("frontLights",20);
-makeLights("sideLights",8);
-makeLights("rearLights",4);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.setSize(document.getElementById("scene").clientWidth,390);
+document.getElementById("scene").appendChild(renderer.domElement);
 
-function paint(){
-["front","side","rear"].forEach(group=>{
-let box=document.getElementById(
-group==="front"?"frontLights":
-group==="side"?"sideLights":"rearLights");
-box.querySelectorAll(".led").forEach(el=>{
-el.classList.toggle("on",states[group]);
-});
-document.getElementById(group+"Btn").textContent=
-states[group]?"ВКЛ":"ВЫКЛ";
-document.getElementById(group+"Btn").classList.toggle("on",states[group]);
-});
-document.getElementById("redBar").classList.toggle("on",states.roof);
-document.getElementById("blueBar").classList.toggle("on",states.roof);
-document.getElementById("roofBtn").textContent=states.roof?"ВКЛ":"ВЫКЛ";
-document.getElementById("antennaBtn").textContent=states.antenna?"ВКЛ":"ВЫКЛ";
-document.getElementById("antennaText").textContent=
-states.antenna?"Антенна Hazard активна":"Антенна выключена";
-document.getElementById("roofBtn").classList.toggle("on",states.roof);
-document.getElementById("antennaBtn").classList.toggle("on",states.antenna);
-let all=Object.values(states).every(Boolean);
-document.getElementById("allBtn").textContent=all?"ВЫКЛЮЧИТЬ ВСЁ":"ВКЛЮЧИТЬ ВСЁ";
-document.getElementById("allBtn").classList.toggle("on",all);
-}
+const controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+controls.target.set(0,1,0);
+controls.maxDistance=14;
+controls.minDistance=4;
 
-function toggleGroup(group){
-states[group]=!states[group];
-paint();
-}
-function toggleAll(){
-let next=!Object.values(states).every(Boolean);
-Object.keys(states).forEach(k=>states[k]=next);
-paint();
+scene.add(new THREE.HemisphereLight(0xffffff,0x444444,2));
+const light=new THREE.DirectionalLight(0xffffff,2);
+light.position.set(5,9,6);
+scene.add(light);
+
+const black=new THREE.MeshStandardMaterial({color:0x101010,metalness:.8,roughness:.25});
+const glass=new THREE.MeshStandardMaterial({color:0x03070b,metalness:.5,roughness:.12});
+const rubber=new THREE.MeshStandardMaterial({color:0x080808,roughness:.9});
+const gold=new THREE.MeshStandardMaterial({color:0xd9ad4b,metalness:.8});
+const red=new THREE.MeshBasicMaterial({color:0xff1111});
+const blue=new THREE.MeshBasicMaterial({color:0x1177ff});
+const cyan=new THREE.MeshStandardMaterial({color:0x4bdacb,metalness:.3,roughness:.3});
+
+const car=new THREE.Group();
+scene.add(car);
+
+function box(w,h,d,x,y,z,mat,parent=car){
+const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+mesh.position.set(x,y,z);
+mesh.castShadow=true;
+mesh.receiveShadow=true;
+parent.add(mesh);
+return mesh;
 }
 
-const plates=["К001РА95","К095РА95","К013РА95","О001ХР95","О095ХР95"];
-document.getElementById("escort").innerHTML=plates.map((p,i)=>`
-<div class="panel">
-<h3>Mercedes-Benz GLE 63 AMG</h3>
-<p class="gold">ОХРАНА №${i+1}</p>
-<div class="plate">${p}</div>
-<p>Декоративные игровые световые эффекты • Hazard 7007</p>
-</div>`).join("");
-paint();
+// Основной кузов
+box(2.5,0.85,4.2,0,1.05,0,black);
+box(2.25,1.15,2.25,0,1.95,-.35,black);
+box(2.12,.8,1.45,0,1.95,1.25,black);
+
+// Стёкла
+box(2.28,.72,1.7,0,2.02,-.35,glass);
+box(2.3,.67,.07,0,2.05,.82,glass);
+box(2.3,.67,.07,0,2.05,-1.23,glass);
+
+// Капот и решётка
+box(1.9,.12,.8,0,1.52,1.65,black);
+box(1.45,.52,.08,0,1.08,2.13,glass);
+box(1.65,.12,.08,0,.75,2.15,black);
+
+// Фары
+box(.38,.23,.09,-.85,1.42,2.18,gold);
+box(.38,.23,.09,.85,1.42,2.18,gold);
+
+// Колёса
+function wheel(x,z){
+const w=new THREE.Mesh(
+new THREE.CylinderGeometry(.56,.56,.3,32),
+rubber);
+w.rotation.z=Math.PI/2;
+w.position.set(x,.67,z);
+car.add(w);
+const rim=new THREE.Mesh(
+new THREE.CylinderGeometry(.3,.3,.315,24),
+gold);
+rim.rotation.z=Math.PI/2;
+rim.position.set(x,.67,z);
+car.add(rim);
+}
+wheel(-1.28,1.35);
+wheel(1.28,1.35);
+wheel(-1.28,-1.35);
+wheel(1.28,-1.35);
+
+// Передние 20 декоративных огней
+const leds=[];
+for(let i=0;i<20;i++){
+const m=new THREE.Mesh(
+new THREE.SphereGeometry(.055,10,10),
+i%2===0?red:blue);
+m.position.set(-.9+(i%10)*.2,.88,2.22);
+car.add(m);
+leds.push(m);
+}
+
+// Пороговые огни
+for(const x of [-1.3,1.3]){
+for(let i=0;i<4;i++){
+const m=new THREE.Mesh(new THREE.SphereGeometry(.065,10,10),i%2?blue:red);
+m.position.set(x,.68,-.75+i*.5);
+car.add(m);
+leds.push(m);
+}
+}
+
+// Задние огни
+for(let i=0;i<4;i++){
+const m=new THREE.Mesh(new THREE.SphereGeometry(.07,10,10),i%2?blue:red);
+m.position.set(-.8+i*.53,.95,-2.14);
+car.add(m);
+leds.push(m);
+}
+
+// Две балки на крыше
+const redBar=box(.85,.12,.18,-.55,2.62,-.3,red);
+const blueBar=box(.85,.12,.18,.55,2.62,-.3,blue);
+
+// Маленькая антенна
+box(.045,.5,.045,.8,2.65,-.8,gold);
+
+// Золотая табличка
+box(.65,.2,.04,0,.95,2.23,gold);
+
+let lightsOn=false;
+let roofOn=false;
+
+function toggleLights(){
+lightsOn=!lightsOn;
+leds.forEach(l=>l.visible=lightsOn);
+}
+function toggleRoof(){
+roofOn=!roofOn;
+redBar.visible=roofOn;
+blueBar.visible=roofOn;
+}
+redBar.visible=false;
+blueBar.visible=false;
+
+function changeView(v){
+const positions=[
+[0,3,9],
+[9,3,0],
+[0,3,-9],
+[0,11,0]
+];
+camera.position.set(...positions[v]);
+controls.target.set(0,1,0);
+controls.update();
+}
+
+function resize(){
+const el=document.getElementById("scene");
+camera.aspect=el.clientWidth/390;
+camera.updateProjectionMatrix();
+renderer.setSize(el.clientWidth,390);
+}
+window.addEventListener("resize",resize);
+
+function animate(){
+requestAnimationFrame(animate);
+controls.update();
+renderer.render(scene,camera);
+}
+animate();
 </script>
 </body>
 </html>
