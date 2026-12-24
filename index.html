@@ -3,25 +3,25 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZOMBI GROZNY</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#08090d;color:white;font-family:Arial,sans-serif}
-header{padding:18px;text-align:center;background:#11131a;border-bottom:1px solid #b89445}
-h1{margin:0;color:#d9b45e;font-size:25px;letter-spacing:2px}
-header p{margin:7px 0 0;color:#aaa;font-size:11px;letter-spacing:2px}
+body{margin:0;background:#08090d;color:white;font-family:Arial}
+header{text-align:center;padding:18px;background:#11131a;border-bottom:1px solid #b89445}
+h1{margin:0;color:#d9b45e;letter-spacing:2px}
+header p{color:#aaa;font-size:11px;letter-spacing:2px}
 .panel{padding:14px}
 .tag{color:#d9b45e;font-size:12px;margin-bottom:10px}
-#scene{width:100%;height:390px;background:radial-gradient(#20232d,#08090d);border-radius:14px;overflow:hidden}
-.buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
-button{border:1px solid #92743b;background:#171920;color:#f1d38b;padding:13px 8px;border-radius:9px;font-weight:bold;font-size:13px}
+#scene{height:390px;width:100%;border-radius:14px;overflow:hidden;background:#171923}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+button{background:#171920;color:#f1d38b;border:1px solid #92743b;border-radius:9px;padding:13px 5px;font-weight:bold;font-size:12px}
 button:active{background:#40331c}
-.status{color:#aaa;font-size:12px;text-align:center;margin:12px}
+.status{text-align:center;color:#bbb;font-size:12px;margin:12px}
 .card{background:#14161d;border:1px solid #292b32;border-radius:12px;padding:14px;margin-top:12px}
-.card h3{margin:0 0 8px;color:#d9b45e}
-.card p{margin:5px 0;color:#bbb;font-size:13px}
-footer{text-align:center;color:#666;font-size:11px;padding:20px}
+.card h3{color:#d9b45e;margin:0 0 8px}
+.card p{color:#bbb;font-size:13px;margin:5px 0}
+footer{text-align:center;color:#666;padding:20px;font-size:11px}
 </style>
 </head>
 <body>
@@ -29,7 +29,6 @@ footer{text-align:center;color:#666;font-size:11px;padding:20px}
 <h1>ZOMBI GROZNY</h1>
 <p>∞ ZM OWNER / PRESIDENT</p>
 </header>
-
 <div class="panel">
 <div class="tag">МОЙ ЛИЧНЫЙ ГАРАЖ • OWNER EDITION</div>
 <div id="scene"></div>
@@ -37,6 +36,9 @@ footer{text-align:center;color:#666;font-size:11px;padding:20px}
 <div class="buttons">
 <button onclick="toggleDoors()">ОТКРЫТЬ / ЗАКРЫТЬ ДВЕРИ</button>
 <button onclick="showInterior()">ПОКАЗАТЬ САЛОН</button>
+<button onclick="raiseCar()">ПНЕВМА — ВВЕРХ</button>
+<button onclick="lowerCar()">ПНЕВМА — ВНИЗ</button>
+<button onclick="normalCar()">ОБЫЧНАЯ ВЫСОТА</button>
 <button onclick="toggleAll()">ВСЕ МИГАЛКИ ВКЛ / ВЫКЛ</button>
 <button onclick="toggleGrille()">РЕШЁТКА — 12</button>
 <button onclick="toggleLip()">ГУБА — 4</button>
@@ -45,13 +47,12 @@ footer{text-align:center;color:#666;font-size:11px;padding:20px}
 <button onclick="toggleRoof()">ВЕРХНИЕ МАЯЧКИ</button>
 </div>
 
-<div class="status" id="status">Потяни пальцем, чтобы вращать гелик</div>
-
+<div class="status" id="status">Вращай гелик пальцем</div>
 <div class="card">
 <h3>Mercedes-Benz G 63 AMG 6.3</h3>
 <p>2026 • Чёрный кузов • Золотые номера ZOMBI</p>
-<p>Салон Tiffany • Карбон • Тёмная тонировка</p>
-<p>Открывающиеся двери • Передние сиденья • Руль</p>
+<p>AMG-диски • Пневмоподвеска • Tiffany • Карбон</p>
+<p>Открывающиеся двери • Красно-синие игровые эффекты</p>
 </div>
 </div>
 <footer>ZOMBI GROZNY • OWNER GARAGE</footer>
@@ -69,7 +70,6 @@ camera.position.set(6,4.2,7);
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 document.getElementById("scene").appendChild(renderer.domElement);
 
 const controls=new THREE.OrbitControls(camera,renderer.domElement);
@@ -79,9 +79,9 @@ controls.maxDistance=13;
 controls.minDistance=3.5;
 
 scene.add(new THREE.HemisphereLight(0xffffff,0x303040,2));
-const light=new THREE.DirectionalLight(0xffffff,2.2);
-light.position.set(5,8,6);
-scene.add(light);
+const sun=new THREE.DirectionalLight(0xffffff,2.2);
+sun.position.set(5,8,6);
+scene.add(sun);
 
 const floor=new THREE.Mesh(
  new THREE.PlaneGeometry(200,200),
@@ -93,6 +93,10 @@ scene.add(floor);
 
 const car=new THREE.Group();
 scene.add(car);
+
+// Отдельная группа кузова: она поднимается при работе пневмы
+const body=new THREE.Group();
+car.add(body);
 
 const black=new THREE.MeshStandardMaterial({color:0x08090c,metalness:.8,roughness:.25});
 const glass=new THREE.MeshStandardMaterial({color:0x050b13,metalness:.5,roughness:.12});
@@ -111,112 +115,134 @@ function cube(parent,w,h,d,x,y,z,mat){
  return m;
 }
 
-// Кузов
-cube(car,2.15,.85,3.55,0,1.05,0,black);
-cube(car,1.95,.95,2.05,0,1.88,-.15,black);
-cube(car,2.18,.12,3.55,0,1.55,0,black);
-cube(car,2.05,.10,2.15,0,2.38,-.15,black);
-
-// Стёкла кабины
-cube(car,1.78,.65,.045,0,1.98,.91,glass);
-cube(car,1.78,.62,.045,0,1.98,-1.19,glass);
+// Кузов и кабина
+cube(body,2.15,.85,3.55,0,1.05,0,black);
+cube(body,1.95,.95,2.05,0,1.88,-.15,black);
+cube(body,2.18,.12,3.55,0,1.55,0,black);
+cube(body,2.05,.10,2.15,0,2.38,-.15,black);
+cube(body,1.78,.65,.045,0,1.98,.91,glass);
+cube(body,1.78,.62,.045,0,1.98,-1.19,glass);
 
 // Передняя часть
-cube(car,1.7,.58,.12,0,1.1,1.82,chrome);
-cube(car,1.48,.42,.04,0,1.13,1.9,black);
-cube(car,.18,.38,.06,0,1.13,1.94,gold);
-
+cube(body,1.7,.58,.12,0,1.1,1.82,chrome);
+cube(body,1.48,.42,.04,0,1.13,1.9,black);
+cube(body,.18,.38,.06,0,1.13,1.94,gold);
 for(const x of [-.78,.78]){
- cube(car,.38,.25,.13,x,1.48,1.87,chrome);
- cube(car,.29,.16,.04,x,1.48,1.95,glass);
+ cube(body,.38,.25,.13,x,1.48,1.87,chrome);
+ cube(body,.29,.16,.04,x,1.48,1.95,glass);
 }
-cube(car,2.12,.13,.32,0,.57,1.91,black);
-cube(car,2.1,.22,.18,0,.68,-1.84,chrome);
-cube(car,2.12,.65,.12,0,1.05,-1.83,black);
+cube(body,2.12,.13,.32,0,.57,1.91,black);
+cube(body,2.1,.22,.18,0,.68,-1.84,chrome);
+cube(body,2.12,.65,.12,0,1.05,-1.83,black);
 
-// Колёса
-for(const x of [-1.12,1.12]){
- for(const z of [-1.18,1.15]){
-  const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.49,.49,.28,32),tire);
-  wheel.rotation.z=Math.PI/2;
-  wheel.position.set(x,.62,z);
-  car.add(wheel);
-  const rim=new THREE.Mesh(new THREE.CylinderGeometry(.29,.29,.30,24),gold);
-  rim.rotation.z=Math.PI/2;
-  rim.position.set(x,.62,z);
-  car.add(rim);
-  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.10,.10,.32,16),chrome);
-  hub.rotation.z=Math.PI/2;
-  hub.position.set(x,.62,z);
-  car.add(hub);
- }
-}
-
-// САЛОН TIFFANY
+// Tiffany-салон
 for(const x of [-.52,.52]){
- cube(car,.48,.16,.52,x,1.31,.05,tiffany);
- cube(car,.48,.66,.17,x,1.69,-.12,tiffany);
- cube(car,.43,.06,.43,x,1.39,-.02,carbon);
+ cube(body,.48,.16,.52,x,1.31,.05,tiffany);
+ cube(body,.48,.66,.17,x,1.69,-.12,tiffany);
+ cube(body,.43,.06,.43,x,1.39,-.02,carbon);
 }
-cube(car,1.7,.13,.25,0,1.58,.72,carbon);
-cube(car,1.55,.09,.18,0,1.49,.72,gold);
+cube(body,1.7,.13,.25,0,1.58,.72,carbon);
+cube(body,.32,.20,.75,0,1.35,.20,carbon);
+cube(body,.22,.06,.20,0,1.47,.36,gold);
+cube(body,1.65,.18,.20,0,1.75,.78,carbon);
 
-// Центральная консоль
-cube(car,.32,.20,.75,0,1.35,.20,carbon);
-cube(car,.22,.06,.20,0,1.47,.36,gold);
-
-// Руль
 const steering=new THREE.Mesh(
  new THREE.TorusGeometry(.20,.025,10,28),
  new THREE.MeshStandardMaterial({color:0x151719,metalness:.7})
 );
 steering.position.set(-.56,1.78,.72);
-car.add(steering);
-cube(car,.07,.07,.07,-.56,1.78,.72,gold);
+body.add(steering);
+cube(body,.07,.07,.07,-.56,1.78,.72,gold);
 
-// Панель приборов и карбоновые вставки
-cube(car,1.65,.18,.20,0,1.75,.78,carbon);
-cube(car,.45,.04,.05,-.55,1.83,.87,gold);
-cube(car,.45,.04,.05,.55,1.83,.87,gold);
-
-// ОТКРЫВАЮЩИЕСЯ ДВЕРИ
+// Двери
 const doors=[];
 for(const side of [-1,1]){
  const hinge=new THREE.Group();
  hinge.position.set(side*1.04,1.47,.82);
- car.add(hinge);
-
+ body.add(hinge);
  cube(hinge,.10,.83,1.40,side*.04,-.24,-.68,black);
  cube(hinge,.035,.36,1.20,side*.075,.34,-.68,glass);
  cube(hinge,.025,.12,.35,side*.09,-.30,-.45,tiffany);
  cube(hinge,.035,.05,.28,side*.09,-.10,-.45,gold);
-
- // Ручка двери
- cube(hinge,.035,.06,.20,side*.10,-.15,-.25,chrome);
-
- // Боковое зеркало
  cube(hinge,.18,.12,.20,side*.12,.37,.02,black);
-
  doors.push({hinge,side});
 }
 let doorsOpen=false;
 let doorProgress=0;
-
 function toggleDoors(){
  doorsOpen=!doorsOpen;
  document.getElementById("status").textContent=
-  doorsOpen?"Двери открываются":"Двери закрываются";
+ doorsOpen?"Двери открываются":"Двери закрываются";
 }
 
 // Золотая табличка
-cube(car,.8,.16,.035,0,.87,2.02,gold);
+cube(body,.8,.16,.035,0,.87,2.02,gold);
+
+// AMG-КОЛЁСА И ДИСКИ
+const wheels=[];
+const rimMetal=new THREE.MeshStandardMaterial({
+ color:0xb8bdc5,metalness:1,roughness:.2
+});
+const rimDark=new THREE.MeshStandardMaterial({
+ color:0x292d34,metalness:.8,roughness:.25
+});
+
+for(const side of [-1,1]){
+ for(const z of [-1.18,1.15]){
+  const wheelGroup=new THREE.Group();
+  wheelGroup.position.set(side*1.12,.62,z);
+  car.add(wheelGroup);
+
+  const rubber=new THREE.Mesh(
+   new THREE.CylinderGeometry(.49,.49,.28,40),tire
+  );
+  rubber.rotation.z=Math.PI/2;
+  wheelGroup.add(rubber);
+
+  const rim=new THREE.Mesh(
+   new THREE.CylinderGeometry(.34,.34,.30,32),rimDark
+  );
+  rim.rotation.z=Math.PI/2;
+  wheelGroup.add(rim);
+
+  // Многоспицевый AMG-дизайн на внешней стороне диска
+  const faceX=side*.16;
+  for(let i=0;i<10;i++){
+   const angle=i*Math.PI/5;
+   const spoke=new THREE.Mesh(
+    new THREE.BoxGeometry(.035,.035,.30),rimMetal
+   );
+   spoke.position.set(
+    faceX,
+    Math.cos(angle)*.17,
+    Math.sin(angle)*.17
+   );
+   spoke.rotation.x=angle;
+   wheelGroup.add(spoke);
+  }
+
+  const ring=new THREE.Mesh(
+   new THREE.TorusGeometry(.29,.025,8,32),rimMetal
+  );
+  ring.position.x=side*.17;
+  ring.rotation.y=Math.PI/2;
+  wheelGroup.add(ring);
+
+  const hub=new THREE.Mesh(
+   new THREE.CylinderGeometry(.09,.09,.34,20),gold
+  );
+  hub.rotation.z=Math.PI/2;
+  wheelGroup.add(hub);
+
+  wheels.push(wheelGroup);
+ }
+}
 
 // МИГАЛКИ
 const grilleLights=[],lipLights=[],sideLights=[],stepLights=[],roofLights=[];
-
 function lamp(parent,x,y,z,color,size=.075){
  const mat=new THREE.MeshStandardMaterial({
-  color:color,emissive:color,emissiveIntensity:2.5
+  color,emissive:color,emissiveIntensity:2.5
  });
  const bulb=new THREE.Mesh(new THREE.BoxGeometry(size,size,size*.55),mat);
  bulb.position.set(x,y,z);
@@ -231,27 +257,25 @@ function lamp(parent,x,y,z,color,size=.075){
 for(let row=0;row<2;row++){
  for(let i=0;i<6;i++){
   const x=-.62+i*.248;
-  const color=(i+row)%2===0?0xff172c:0x176bff;
-  grilleLights.push(lamp(car,x,1.00+row*.19,1.99,color,.09));
+  grilleLights.push(lamp(body,x,1+row*.19,1.99,
+   (i+row)%2===0?0xff172c:0x176bff,.09));
  }
 }
-
 // 4 на губе
 for(let i=0;i<4;i++){
- const x=-.72+i*.48;
- lipLights.push(lamp(car,x,.61,2.10,i%2===0?0xff172c:0x176bff,.10));
+ lipLights.push(lamp(body,-.72+i*.48,.61,2.10,
+  i%2===0?0xff172c:0x176bff,.10));
 }
-
 // 4 по бокам
 for(const side of [-1,1]){
  for(const z of [-.55,.65]){
-  sideLights.push(lamp(car,side*1.16,1.05,z,z<0?0x176bff:0xff172c,.09));
+  sideLights.push(lamp(body,side*1.16,1.05,z,
+   z<0?0x176bff:0xff172c,.09));
  }
 }
-
-// Подсветка порогов вниз
+// Свет порогов вниз
 for(const side of [-1,1]){
- cube(car,.10,.09,2.05,side*1.18,.48,-.05,gold);
+ cube(body,.10,.09,2.05,side*1.18,.48,-.05,gold);
  for(const z of [-.65,.45]){
   const down=new THREE.Mesh(
    new THREE.ConeGeometry(.13,.35,16),
@@ -259,17 +283,16 @@ for(const side of [-1,1]){
   );
   down.position.set(side*1.18,.23,z);
   down.rotation.x=Math.PI;
-  car.add(down);
+  body.add(down);
   const beam=new THREE.PointLight(0x79e8ff,1.5,2);
   beam.position.set(side*1.18,.12,z);
-  car.add(beam);
+  body.add(beam);
   stepLights.push({bulb:down,glow:beam,mat:down.material});
  }
 }
-
 // Верхние планки
-roofLights.push(lamp(car,-.55,2.48,-.15,0xff172c,.22));
-roofLights.push(lamp(car,.55,2.48,-.15,0x176bff,.22));
+roofLights.push(lamp(body,-.55,2.48,-.15,0xff172c,.22));
+roofLights.push(lamp(body,.55,2.48,-.15,0x176bff,.22));
 
 let states={grille:true,lip:true,sides:true,steps:true,roof:true};
 let all=true;
@@ -288,9 +311,8 @@ function refresh(){
  setGroup(roofLights,states.roof);
  all=Object.values(states).every(Boolean);
  document.getElementById("status").textContent=
-  "Решётка: "+(states.grille?"ВКЛ":"ВЫКЛ")+
-  " • Губа: "+(states.lip?"ВКЛ":"ВЫКЛ")+
-  " • Пороги: "+(states.steps?"ВКЛ":"ВЫКЛ");
+ "Решётка: "+(states.grille?"ВКЛ":"ВЫКЛ")+
+ " • Пороги: "+(states.steps?"ВКЛ":"ВЫКЛ");
 }
 function toggleGrille(){states.grille=!states.grille;refresh()}
 function toggleLip(){states.lip=!states.lip;refresh()}
@@ -303,7 +325,24 @@ function toggleAll(){
  refresh();
 }
 
-// Камера для осмотра салона
+// ПНЕВМОПОДВЕСКА
+let rideHeight=0;
+let targetHeight=0;
+
+function raiseCar(){
+ targetHeight=.48;
+ document.getElementById("status").textContent="Пневмоподвеска: кузов поднимается";
+}
+function lowerCar(){
+ targetHeight=-.22;
+ document.getElementById("status").textContent="Пневмоподвеска: кузов опускается";
+}
+function normalCar(){
+ targetHeight=0;
+ document.getElementById("status").textContent="Пневмоподвеска: обычная высота";
+}
+
+// Осмотр салона
 function showInterior(){
  doorsOpen=true;
  camera.position.set(3.2,3.1,4.2);
@@ -325,11 +364,22 @@ resize();
 function animate(){
  requestAnimationFrame(animate);
 
-// Плавное открытие и закрытие дверей
+ // Плавная работа подвески
+ rideHeight+=(targetHeight-rideHeight)*.055;
+ body.position.y=rideHeight;
+
+ // Плавное открывание дверей
  const target=doorsOpen?1:0;
  doorProgress+=(target-doorProgress)*.09;
  doors.forEach(({hinge,side})=>{
-  hinge.rotation.y=-side*doorProgress*1.0;
+  hinge.rotation.y=-side*doorProgress;
+ });
+
+ // Вращение колёс и дисков при движении модели
+ // Анимация демонстрационная: вращение можно увидеть при просмотре.
+ const rolling=Math.sin(Date.now()*.001)*.10;
+ wheels.forEach((wheel,i)=>{
+  wheel.rotation.x=rolling;
  });
 
  const blink=Math.floor(Date.now()/350)%2===0;
@@ -339,6 +389,7 @@ function animate(){
    o.glow.intensity=blink?1.5:.15;
   }
  });
+
  controls.update();
  renderer.render(scene,camera);
 }
