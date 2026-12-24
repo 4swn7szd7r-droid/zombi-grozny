@@ -20,14 +20,20 @@ button{background:#171920;color:#f1d38b;border:1px solid #92743b;border-radius:9
 .card{background:#14161d;border:1px solid #292b32;border-radius:12px;padding:14px;margin-top:12px}
 .card h3{color:#d9b45e;margin:0 0 8px}
 .card p{color:#bbb;font-size:13px;margin:5px 0}
+.engine{border:1px solid #b89445;background:linear-gradient(145deg,#191a20,#101116)}
+.engine h3{color:#e2bd68}
+.engine-status{color:#65dccc;text-align:center;font-size:12px;margin:10px}
+.engine button{font-size:13px}
 footer{text-align:center;color:#666;padding:20px;font-size:11px}
 </style>
 </head>
 <body>
 <header><h1>ZOMBI GROZNY</h1><p>∞ ZM OWNER / PRESIDENT</p></header>
+
 <div class="panel">
 <div class="tag">МОЙ ЛИЧНЫЙ ГАРАЖ • OWNER EDITION</div>
 <div id="scene"></div>
+
 <div class="buttons">
 <button onclick="toggleDoors()">ОТКРЫТЬ / ЗАКРЫТЬ ДВЕРИ</button>
 <button onclick="showInterior()">ПОКАЗАТЬ САЛОН</button>
@@ -42,6 +48,19 @@ footer{text-align:center;color:#666;padding:20px;font-size:11px}
 <button onclick="toggleRoof()">ВЕРХНИЕ МАЯЧКИ</button>
 <button onclick="showRear()">ПОСМОТРЕТЬ ЗАДНЮЮ ЧАСТЬ</button>
 </div>
+
+<div class="card engine">
+<h3>V8 ENGINE • OWNER SOUND</h3>
+<p>Эксклюзивный звук двигателя для владельца ZOMBI.</p>
+<p>Тебе доступен бесплатно. Для остальных игроков предусмотрен премиум-доступ.</p>
+<div class="buttons">
+<button onclick="startEngine()">▶ ЗАПУСТИТЬ ДВИГАТЕЛЬ</button>
+<button onclick="stopEngine()">■ ВЫКЛЮЧИТЬ ДВИГАТЕЛЬ</button>
+<button onclick="revEngine()" style="grid-column:1/3">⚡ ПЕРЕГАЗОВКА AMG</button>
+</div>
+<div class="engine-status" id="engineStatus">ДВИГАТЕЛЬ ВЫКЛЮЧЕН</div>
+</div>
+
 <div class="status" id="status">Вращай гелик пальцем</div>
 <div class="card">
 <h3>Mercedes-Benz G 63 AMG 6.3</h3>
@@ -82,7 +101,6 @@ const car=new THREE.Group();
 scene.add(car);
 const body=new THREE.Group();
 car.add(body);
-
 const black=new THREE.MeshStandardMaterial({color:0x08090c,metalness:.8,roughness:.25});
 const glass=new THREE.MeshStandardMaterial({color:0x050b13,metalness:.5,roughness:.12});
 const chrome=new THREE.MeshStandardMaterial({color:0xb8bdc5,metalness:1,roughness:.2});
@@ -120,12 +138,10 @@ for(const x of [-.78,.78]){
 }
 cube(body,2.12,.13,.32,0,.57,1.91,black);
 
-// Задний бампер
+// Задний бампер и фонари
 cube(body,2.1,.22,.18,0,.68,-1.84,chrome);
 cube(body,2.12,.65,.12,0,1.05,-1.83,black);
 cube(body,2.08,.12,.20,0,.65,-1.94,gold);
-
-// ЗАДНИЕ ФОНАРИ
 for(const x of [-.78,.78]){
  cube(body,.38,.48,.12,x,1.43,-1.91,black);
  cube(body,.28,.34,.06,x,1.45,-1.99,red);
@@ -133,7 +149,7 @@ for(const x of [-.78,.78]){
  cube(body,.20,.08,.07,x,1.62,-2.00,darkRed);
 }
 
-// Задняя дверь и запасное колесо
+// Запасное колесо
 cube(body,.95,.90,.09,0,1.40,-1.92,black);
 const spare=new THREE.Group();
 spare.position.set(0,1.42,-2.02);
@@ -150,24 +166,16 @@ spare.add(spareHub);
 const spareRing=new THREE.Mesh(new THREE.TorusGeometry(.32,.025,8,32),gold);
 spareRing.position.z=-.13;
 spare.add(spareRing);
-
-// Задний номер
 cube(body,.78,.17,.035,0,.88,-2.02,gold);
 
 // Четыре декоративные насадки выхлопа
 for(const side of [-1,1]){
  for(const z of [-1.77,-1.93]){
-  const exhaust=new THREE.Mesh(
-   new THREE.CylinderGeometry(.105,.105,.25,24),
-   chrome
-  );
+  const exhaust=new THREE.Mesh(new THREE.CylinderGeometry(.105,.105,.25,24),chrome);
   exhaust.rotation.x=Math.PI/2;
   exhaust.position.set(side*.68,.55,z);
   body.add(exhaust);
-  const inner=new THREE.Mesh(
-   new THREE.CylinderGeometry(.065,.065,.255,20),
-   new THREE.MeshStandardMaterial({color:0x171717,metalness:.4})
-  );
+  const inner=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.255,20),new THREE.MeshStandardMaterial({color:0x171717,metalness:.4}));
   inner.rotation.x=Math.PI/2;
   inner.position.set(side*.68,.55,z-.012);
   body.add(inner);
@@ -324,6 +332,131 @@ function showRear(){
  controls.target.set(0,1,0);
  controls.update();
  document.getElementById("status").textContent="Осмотр задней части G 63";
+}
+
+// ДЕМО-ЗВУК ДВИГАТЕЛЯ V8
+// Это синтезированный игровой звук, не оригинальная запись AMG.
+let audioCtx=null;
+let engineNodes=[];
+let engineMaster=null;
+let engineRunning=false;
+let rpmTimer=null;
+
+async function startEngine(){
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass){
+  document.getElementById("engineStatus").textContent="ЗВУК НЕ ПОДДЕРЖИВАЕТСЯ";
+  return;
+ }
+ if(engineRunning){
+  document.getElementById("engineStatus").textContent="ДВИГАТЕЛЬ УЖЕ РАБОТАЕТ";
+  return;
+ }
+ try{
+  if(!audioCtx) audioCtx=new AudioContextClass();
+  if(audioCtx.state==="suspended") await audioCtx.resume();
+
+  const now=audioCtx.currentTime;
+  const filter=audioCtx.createBiquadFilter();
+  filter.type="lowpass";
+  filter.frequency.setValueAtTime(420,now);
+  filter.Q.value=1.2;
+
+  engineMaster=audioCtx.createGain();
+  engineMaster.gain.setValueAtTime(.001,now);
+  engineMaster.gain.exponentialRampToValueAtTime(.20,now+1.1);
+  filter.connect(engineMaster);
+  engineMaster.connect(audioCtx.destination);
+
+  const baseTones=[42,84,126,168];
+  baseTones.forEach((hz,index)=>{
+   const osc=audioCtx.createOscillator();
+   const volume=audioCtx.createGain();
+   osc.type="sawtooth";
+   osc.frequency.setValueAtTime(hz,now);
+   osc.detune.value=(index-1.5)*5;
+   volume.gain.value=[.42,.22,.10,.045][index];
+   osc.connect(volume);
+   volume.connect(filter);
+   osc.start(now);
+   engineNodes.push({osc,volume,base:hz});
+  });
+
+  // Короткий звук прокрутки при запуске
+  const startOsc=audioCtx.createOscillator();
+  const startGain=audioCtx.createGain();
+  startOsc.type="sawtooth";
+  startOsc.frequency.setValueAtTime(65,now);
+  startOsc.frequency.exponentialRampToValueAtTime( thirty(),now+.65);
+  startGain.gain.setValueAtTime(.001,now);
+  startGain.gain.exponentialRampToValueAtTime(.18,now+.08);
+  startGain.gain.exponentialRampToValueAtTime(.001,now+.7);
+  startOsc.connect(startGain);
+  startGain.connect(audioCtx.destination);
+  startOsc.start(now);
+  startOsc.stop(now+.72);
+
+  engineRunning=true;
+  document.getElementById("engineStatus").textContent="V8 ЗАПУЩЕН • РАБОТАЕТ НА ХОЛОСТЫХ";
+  let phase=0;
+  rpmTimer=setInterval(()=>{
+   if(!engineRunning)return;
+   phase+=.18;
+   engineNodes.forEach((node,i)=>{
+    const wobble=1+Math.sin(phase+i*.5)*.035;
+    node.osc.frequency.setTargetAtTime(node.base*wobble,audioCtx.currentTime,.08);
+   });
+  },100);
+ }catch(e){
+  document.getElementById("engineStatus").textContent="НЕ УДАЛОСЬ ЗАПУСТИТЬ ЗВУК";
+ }
+}
+function thirty(){return 30}
+
+function revEngine(){
+ if(!engineRunning||!audioCtx){
+  document.getElementById("engineStatus").textContent="СНАЧАЛА ЗАПУСТИ ДВИГАТЕЛЬ";
+  return;
+ }
+ const now=audioCtx.currentTime;
+ engineNodes.forEach((node,i)=>{
+  const peak=node.base*2.15;
+  node.osc.frequency.cancelScheduledValues(now);
+  node.osc.frequency.setValueAtTime(node.base,now);
+  node.osc.frequency.exponentialRampToValueAtTime(peak,now+.45);
+  node.osc.frequency.exponentialRampToValueAtTime(node.base,now+1.45);
+ });
+ engineMaster.gain.cancelScheduledValues(now);
+ engineMaster.gain.setValueAtTime(.20,now);
+ engineMaster.gain.linearRampToValueAtTime(.32,now+.4);
+ engineMaster.gain.linearRampToValueAtTime(.20,now+1.5);
+ document.getElementById("engineStatus").textContent="V8 • ПЕРЕГАЗОВКА";
+ setTimeout(()=>{
+  if(engineRunning)document.getElementById("engineStatus").textContent="V8 РАБОТАЕТ НА ХОЛОСТЫХ";
+ },1600);
+}
+
+function stopEngine(){
+ if(!engineRunning){
+  document.getElementById("engineStatus").textContent="ДВИГАТЕЛЬ ВЫКЛЮЧЕН";
+  return;
+ }
+ const now=audioCtx.currentTime;
+ engineMaster.gain.cancelScheduledValues(now);
+ engineMaster.gain.setValueAtTime(Math.max(engineMaster.gain.value,.001),now);
+ engineMaster.gain.exponentialRampToValueAtTime(.001,now+.65);
+ engineRunning=false;
+ clearInterval(rpmTimer);
+ setTimeout(()=>{
+  engineNodes.forEach(node=>{
+   try{node.osc.stop()}catch(e){}
+  });
+  engineNodes=[];
+  if(engineMaster){
+   try{engineMaster.disconnect()}catch(e){}
+  }
+  document.getElementById("engineStatus").textContent="ДВИГАТЕЛЬ ВЫКЛЮЧЕН";
+ },750);
 }
 
 // Изменение размера
