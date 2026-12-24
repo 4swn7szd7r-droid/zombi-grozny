@@ -3,128 +3,130 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ZOMBI GROZNY</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:#f5f0e5;font-family:Arial,sans-serif}
-header{padding:27px 20px;background:linear-gradient(130deg,#292012,#090909);border-bottom:1px solid #80652b}
-.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:#dfbb66}
-.sub{font-size:10px;letter-spacing:4px;color:#a99770;margin-top:6px}
-.profile{margin:17px;padding:17px;border:1px solid #80652b;border-radius:15px;background:#17140f}
-.profile b{color:#e7c46d;font-size:17px}
-.profile p{font-size:12px;color:#aaa;margin:8px 0 0}
-.balance{float:right;color:#e7c46d}
-main{padding:0 17px 30px}
-h2{font-size:13px;letter-spacing:2px;color:#d6b45e;margin:25px 2px 14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.tile{min-height:112px;text-align:left;padding:15px 12px;border:1px solid #413723;border-radius:14px;background:linear-gradient(145deg,#211e17,#111);color:white}
-.tile:active{border-color:#e1bd67}
-.emoji{display:block;font-size:25px;margin-bottom:12px}
-.tile b{font-size:14px}
-.tile small{display:block;color:#a59b89;margin-top:6px;font-size:11px}
-.panel{display:none;margin-top:15px;padding:17px;border:1px solid #67522b;border-radius:15px;background:#15130f}
-.panel h3{margin:0 0 14px;color:#e4c16c}
-.panel p{font-size:13px;line-height:1.6;color:#c5bdad}
-.car{padding:14px;margin:10px 0;background:#211e17;border:1px solid #554629;border-radius:12px}
-.car b{color:#e7c36e}
-.action{padding:11px 15px;border:0;border-radius:9px;background:#c9a653;color:#17130a;font-weight:bold;margin:5px 3px}
-.back{background:#302a1d;color:#e7c36e;margin-top:18px}
-footer{text-align:center;color:#716b60;font-size:10px;padding:22px}
+body{margin:0;background:#090909;color:#f5f5f5;font-family:Arial,sans-serif}
+header{text-align:center;padding:30px 15px;background:linear-gradient(140deg,#17130a,#080808)}
+h1{color:#d9b45b;letter-spacing:3px;margin:0 0 10px}
+.gold{color:#d9b45b}
+main{padding:18px;max-width:650px;margin:auto}
+.balance{border:1px solid #80652d;padding:15px;border-radius:14px;text-align:center;margin-bottom:20px}
+h2{color:#d9b45b;font-size:21px}
+.menu,.cars{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{background:#171717;color:white;border:1px solid #80652d;border-radius:12px;padding:17px 10px;font-size:15px}
+button:active{background:#493a1c}
+.panel{background:#141414;border:1px solid #393020;border-radius:14px;padding:15px;margin-bottom:12px}
+.car{font-size:38px}
+.price{color:#e2c16d;font-weight:bold}
+.buy{width:100%;margin-top:10px;background:#80652d}
+section{margin-top:28px}
+.hidden{display:none}
+footer{text-align:center;color:#888;padding:30px}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">ZOMBI GROZNY</div>
-<div class="sub">LUXURY LIFE • OWNER EDITION</div>
+<h1>ZOMBI GROZNY</h1>
+<div class="gold">LUXURY LIFE • OWNER EDITION</div>
+<p>∞ ZM 👑 OWNER / PRESIDENT</p>
 </header>
-<div class="profile">
-<span class="balance">∞ ZM</span>
-<b>👑 OWNER / PRESIDENT</b>
-<p>Эксклюзивный аккаунт владельца</p>
-</div>
 <main>
-<div id="home">
+<div class="balance">
+<div class="gold">МОЙ ИГРОВОЙ БАЛАНС</div>
+<h2><span id="money">1000000</span> ZM</h2>
+</div>
+
 <h2>ГЛАВНОЕ МЕНЮ</h2>
-<div class="grid">
-<button class="tile" onclick="openPage('garage')"><span class="emoji">🚘</span><b>Мой гараж</b><small>Личные автомобили</small></button>
-<button class="tile" onclick="openPage('tuning')"><span class="emoji">🔧</span><b>Тюнинг</b><small>Диски, карбон, стиль</small></button>
-<button class="tile" onclick="openPage('voice')"><span class="emoji">🎙️</span><b>Голосовой чат</b><small>Комнаты и друзья</small></button>
-<button class="tile" onclick="openPage('business')"><span class="emoji">🏢</span><b>Мой бизнес</b><small>Компании и доход</small></button>
-<button class="tile" onclick="openPage('residence')"><span class="emoji">🏰</span><b>Резиденция</b><small>Личный дом</small></button>
-<button class="tile" onclick="openPage('security')"><span class="emoji">🛡️</span><b>Моя охрана</b><small>Личный кортеж</small></button>
-<button class="tile" onclick="openPage('group')"><span class="emoji">👥</span><b>Моя группа</b><small>Друзья и участники</small></button>
+<div class="menu">
+<button onclick="show('garage')">🚘 Мой гараж</button>
+<button onclick="show('showroom')">🏬 Автосалон</button>
+<button onclick="show('tuning')">🔧 Тюнинг</button>
+<button onclick="show('voice')">🎙️ Голосовой чат</button>
+<button onclick="show('business')">🏢 Мой бизнес</button>
+<button onclick="show('home')">🏰 Резиденция</button>
+<button onclick="show('security')">🛡️ Моя охрана</button>
+<button onclick="show('group')">👥 Моя группа</button>
 </div>
-</div>
 
-<section class="panel" id="garage">
-<h3>🚘 ГАРАЖ OWNER</h3>
-<div class="car"><b>Mercedes-Benz G 63 AMG 6.3</b><p>Рестайлинг 2026</p><p>Золотой номер: ZOMBI</p><p>Салон Tiffany • Карбон</p></div>
-<div class="car"><b>Mercedes-Benz GLE 63 AMG</b><p>Пять автомобилей личной охраны</p></div>
+<section id="garage" class="hidden">
+<h2>🚘 МОЙ ГАРАЖ</h2>
+<div id="mycars" class="panel">Твой гараж пока пуст.</div>
 </section>
 
-<section class="panel" id="tuning">
-<h3>🔧 ЦЕНТР ТЮНИНГА</h3>
-<p>Выбирай категорию улучшений:</p>
-<button class="action" onclick="notice('Диски')">Диски</button>
-<button class="action" onclick="notice('Тонировка')">Тонировка</button>
-<button class="action" onclick="notice('Карбон')">Карбон</button>
-<button class="action" onclick="notice('Пневма')">Пневма</button>
-<button class="action" onclick="notice('Оптика')">Оптика</button>
+<section id="showroom" class="hidden">
+<h2>🏬 АВТОСАЛОН</h2>
+<div class="cars" id="catalog"></div>
 </section>
 
-<section class="panel" id="voice">
-<h3>🎙️ ГОЛОСОВЫЕ КОМНАТЫ</h3>
-<p>Здесь будут комнаты общения, друзья и голосовые беседы.</p>
-<button class="action" onclick="notice('Голосовой чат пока демонстрационный. Онлайн подключим отдельно.')">Создать комнату</button>
+<section id="tuning" class="hidden">
+<h2>🔧 ТЮНИНГ</h2>
+<div class="panel">Диски • Тонировка • Карбон • Фары • Пневма</div>
 </section>
-
-<section class="panel" id="business">
-<h3>🏢 МОЙ БИЗНЕС</h3>
-<div class="car">Автосалон — продажа автомобилей</div>
-<div class="car">Тюнинг-центр — работа мастеров</div>
-<div class="car">Автомойка — сотрудники и заказы</div>
+<section id="voice" class="hidden">
+<h2>🎙️ ГОЛОСОВОЙ ЧАТ</h2>
+<div class="panel">Комнаты и друзья. Онлайн-голосовой чат будет добавлен отдельно.</div>
 </section>
-
-<section class="panel" id="residence">
-<h3>🏰 ПРЕЗИДЕНТСКАЯ РЕЗИДЕНЦИЯ</h3>
-<p>Личный кабинет OWNER. Гардероб, кабинет президента и управление резиденцией.</p>
+<section id="business" class="hidden">
+<h2>🏢 МОЙ БИЗНЕС</h2>
+<div class="panel">Автосалон • Тюнинг-центр • Автомойка</div>
 </section>
-
-<section class="panel" id="security">
-<h3>🛡️ ЛИЧНАЯ ОХРАНА</h3>
-<div id="guards"></div>
+<section id="home" class="hidden">
+<h2>🏰 МОЯ РЕЗИДЕНЦИЯ</h2>
+<div class="panel">Личная резиденция OWNER 👑</div>
 </section>
-
-<section class="panel" id="group">
-<h3>👥 МОЯ ГРУППА</h3>
-<p>Участники, друзья, приглашения и управление составом группы.</p>
-<button class="action" onclick="notice('Приглашения появятся в онлайн-версии')">Пригласить</button>
+<section id="security" class="hidden">
+<h2>🛡️ МОЯ ОХРАНА</h2>
+<div class="panel">5 Mercedes-Benz GLE 63 AMG — личный кортеж OWNER.</div>
 </section>
-
-<button id="back" class="action back" style="display:none" onclick="goHome()">← Главное меню</button>
+<section id="group" class="hidden">
+<h2>👥 МОЯ ГРУППА</h2>
+<div class="panel">Управление участниками и друзьями.</div>
+</section>
 </main>
-<footer>ZOMBI GROZNY © OWNER EDITION</footer>
+<footer>ZOMBI GROZNY • OWNER EDITION</footer>
+
 <script>
-const plates=['К001РА95','К095РА95','К013РА95','О001ХР95','О095ХР95'];
-document.getElementById('guards').innerHTML=plates.map((p,i)=>
-'<div class="car"><b>Mercedes-Benz GLE 63 AMG №'+(i+1)+'</b><p>Номер: '+p+'</p><p>Декоративные огни • Кортеж OWNER</p></div>'
-).join('');
-function openPage(id){
-document.getElementById('home').style.display='none';
-document.querySelectorAll('.panel').forEach(p=>p.style.display='none');
-document.getElementById(id).style.display='block';
-document.getElementById('back').style.display='inline-block';
-window.scrollTo(0,0);
+let money=1000000;
+let cars=[];
+const catalog=[
+["Mercedes-Benz E-Class","🚘",180000],
+["Mercedes-Benz C-Class","🚘",140000],
+["BMW M5","🏎️",250000],
+["BMW X5","🚙",210000],
+["Toyota Camry","🚗",120000],
+["VAZ 2107","🚗",35000],
+["Lada Vesta","🚗",65000],
+["Changan UNI-K","🚙",160000]
+];
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
 }
-function goHome(){
-document.querySelectorAll('.panel').forEach(p=>p.style.display='none');
-document.getElementById('home').style.display='block';
-document.getElementById('back').style.display='none';
-window.scrollTo(0,0);
+function render(){
+document.getElementById("money").textContent=money.toLocaleString("ru-RU");
+document.getElementById("catalog").innerHTML=catalog.map((c,i)=>`
+<div class="panel">
+<div class="car">${c[1]}</div>
+<strong>${c[0]}</strong>
+<p class="price">${c[2].toLocaleString("ru-RU")} ZM</p>
+<button class="buy" onclick="buy(${i})">КУПИТЬ</button>
+</div>`).join("");
+document.getElementById("mycars").innerHTML=cars.length
+?cars.map(c=>`<div class="panel">🚘 ${c}</div>`).join("")
+:"Твой гараж пока пуст.";
 }
-function notice(s){alert(s+' — скоро появится в игре!')}
+function buy(i){
+let c=catalog[i];
+if(money<c[2]){alert("Недостаточно игровых денег!");return;}
+money-=c[2];
+cars.push(c[0]);
+render();
+alert("Поздравляем! Машина куплена и добавлена в гараж.");
+}
+render();
 </script>
 </body>
 </html>
+
