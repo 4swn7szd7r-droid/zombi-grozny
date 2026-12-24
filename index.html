@@ -3,7 +3,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>ZOMBI GROZNY</title>
 <style>
 *{box-sizing:border-box}
@@ -13,9 +13,10 @@ h1{margin:0;color:#d9b45e;letter-spacing:2px}
 header p{color:#aaa;font-size:11px}
 .panel{padding:14px}
 .tag{color:#d9b45e;font-size:12px;margin-bottom:10px}
-#scene{height:390px;width:100%;border-radius:14px;overflow:hidden;background:#171923}
+#scene{height:360px;width:100%;border-radius:14px;overflow:hidden;background:#171923}
 .buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-button{background:#171920;color:#f1d38b;border:1px solid #92743b;border-radius:9px;padding:13px 5px;font-weight:bold;font-size:12px}
+button{background:#171920;color:#f1d38b;border:1px solid #92743b;border-radius:9px;padding:13px 5px;font-weight:bold;font-size:12px;touch-action:manipulation}
+button:active{background:#39301d}
 .status{text-align:center;color:#bbb;font-size:12px;margin:12px}
 .card{background:#14161d;border:1px solid #292b32;border-radius:12px;padding:14px;margin-top:12px}
 .card h3{color:#d9b45e;margin:0 0 8px}
@@ -23,7 +24,12 @@ button{background:#171920;color:#f1d38b;border:1px solid #92743b;border-radius:9
 .engine{border:1px solid #b89445;background:linear-gradient(145deg,#191a20,#101116)}
 .engine h3{color:#e2bd68}
 .engine-status{color:#65dccc;text-align:center;font-size:12px;margin:10px}
-.engine button{font-size:13px}
+#rpm{font-size:38px;color:#e3bd68;text-align:center;font-weight:bold;margin:8px}
+#rpmbar{height:12px;background:#34343a;border-radius:20px;overflow:hidden;margin:12px 0}
+#rpmfill{height:100%;width:0;background:linear-gradient(90deg,#65dccc,#d9b45e,#ff3535);border-radius:20px}
+.gas{width:100%;height:100px;border-radius:15px;background:linear-gradient(145deg,#40331a,#17130d);border:2px solid #d6ad48;color:#f5d88b;font-size:19px;font-weight:bold;touch-action:none;user-select:none;-webkit-user-select:none}
+.gas small{display:block;font-size:11px;margin-top:7px;color:#d7c49b}
+.gas.active{background:#76551c;transform:scale(.98)}
 footer{text-align:center;color:#666;padding:20px;font-size:11px}
 </style>
 </head>
@@ -51,14 +57,21 @@ footer{text-align:center;color:#666;padding:20px;font-size:11px}
 
 <div class="card engine">
 <h3>V8 ENGINE • OWNER SOUND</h3>
-<p>Эксклюзивный звук двигателя для владельца ZOMBI.</p>
-<p>Тебе доступен бесплатно. Для остальных игроков предусмотрен премиум-доступ.</p>
-<div class="buttons">
-<button onclick="startEngine()">▶ ЗАПУСТИТЬ ДВИГАТЕЛЬ</button>
-<button onclick="stopEngine()">■ ВЫКЛЮЧИТЬ ДВИГАТЕЛЬ</button>
-<button onclick="revEngine()" style="grid-column:1/3">⚡ ПЕРЕГАЗОВКА AMG</button>
-</div>
+<p>Запусти двигатель и управляй оборотами пальцем.</p>
+<div id="rpm">0 RPM</div>
+<div id="rpmbar"><div id="rpmfill"></div></div>
 <div class="engine-status" id="engineStatus">ДВИГАТЕЛЬ ВЫКЛЮЧЕН</div>
+<div class="buttons">
+<button onclick="startEngine()">▶ ЗАВЕСТИ ДВИГАТЕЛЬ</button>
+<button onclick="stopEngine()">■ ВЫКЛЮЧИТЬ</button>
+</div>
+<div style="margin-top:12px">
+<button class="gas" id="gasPedal">
+▲ ГАЗ
+<small>УДЕРЖИВАЙ ПАЛЕЦ ДЛЯ УВЕЛИЧЕНИЯ ОБОРОТОВ</small>
+</button>
+</div>
+<p style="text-align:center">Отпусти педаль — обороты упадут.</p>
 </div>
 
 <div class="status" id="status">Вращай гелик пальцем</div>
@@ -109,7 +122,6 @@ const gold=new THREE.MeshStandardMaterial({color:0xd6ad48,metalness:.8,roughness
 const tiffany=new THREE.MeshStandardMaterial({color:0x65dccc,roughness:.4});
 const carbon=new THREE.MeshStandardMaterial({color:0x151719,metalness:.65,roughness:.35});
 const red=new THREE.MeshStandardMaterial({color:0xff152c,emissive:0x9b0010,emissiveIntensity:1.5});
-const darkRed=new THREE.MeshStandardMaterial({color:0x47000a,emissive:0x5c0008,emissiveIntensity:.8});
 
 function cube(parent,w,h,d,x,y,z,mat){
  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
@@ -138,19 +150,13 @@ for(const x of [-.78,.78]){
 }
 cube(body,2.12,.13,.32,0,.57,1.91,black);
 
-// Задний бампер и фонари
+// Задняя часть
 cube(body,2.1,.22,.18,0,.68,-1.84,chrome);
 cube(body,2.12,.65,.12,0,1.05,-1.83,black);
-cube(body,2.08,.12,.20,0,.65,-1.94,gold);
 for(const x of [-.78,.78]){
  cube(body,.38,.48,.12,x,1.43,-1.91,black);
  cube(body,.28,.34,.06,x,1.45,-1.99,red);
- cube(body,.20,.08,.07,x,1.26,-2.00,chrome);
- cube(body,.20,.08,.07,x,1.62,-2.00,darkRed);
 }
-
-// Запасное колесо
-cube(body,.95,.90,.09,0,1.40,-1.92,black);
 const spare=new THREE.Group();
 spare.position.set(0,1.42,-2.02);
 body.add(spare);
@@ -163,26 +169,16 @@ spare.add(spareRim);
 const spareHub=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.26,20),gold);
 spareHub.rotation.x=Math.PI/2;
 spare.add(spareHub);
-const spareRing=new THREE.Mesh(new THREE.TorusGeometry(.32,.025,8,32),gold);
-spareRing.position.z=-.13;
-spare.add(spareRing);
-cube(body,.78,.17,.035,0,.88,-2.02,gold);
-
-// Четыре декоративные насадки выхлопа
 for(const side of [-1,1]){
  for(const z of [-1.77,-1.93]){
   const exhaust=new THREE.Mesh(new THREE.CylinderGeometry(.105,.105,.25,24),chrome);
   exhaust.rotation.x=Math.PI/2;
   exhaust.position.set(side*.68,.55,z);
   body.add(exhaust);
-  const inner=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.255,20),new THREE.MeshStandardMaterial({color:0x171717,metalness:.4}));
-  inner.rotation.x=Math.PI/2;
-  inner.position.set(side*.68,.55,z-.012);
-  body.add(inner);
  }
 }
 
-// Tiffany-салон
+// Салон Tiffany и карбон
 for(const x of [-.52,.52]){
  cube(body,.48,.16,.52,x,1.31,.05,tiffany);
  cube(body,.48,.66,.17,x,1.69,-.12,tiffany);
@@ -195,7 +191,6 @@ cube(body,1.65,.18,.20,0,1.75,.78,carbon);
 const steering=new THREE.Mesh(new THREE.TorusGeometry(.20,.025,10,28),new THREE.MeshStandardMaterial({color:0x151719}));
 steering.position.set(-.56,1.78,.72);
 body.add(steering);
-cube(body,.07,.07,.07,-.56,1.78,.72,gold);
 
 // Двери
 const doors=[];
@@ -206,8 +201,6 @@ for(const side of [-1,1]){
  cube(hinge,.10,.83,1.40,side*.04,-.24,-.68,black);
  cube(hinge,.035,.36,1.20,side*.075,.34,-.68,glass);
  cube(hinge,.025,.12,.35,side*.09,-.30,-.45,tiffany);
- cube(hinge,.035,.05,.28,side*.09,-.10,-.45,gold);
- cube(hinge,.18,.12,.20,side*.12,.37,.02,black);
  doors.push({hinge,side});
 }
 let doorsOpen=false,doorProgress=0;
@@ -236,10 +229,6 @@ for(const side of [-1,1]){
    spoke.rotation.x=a;
    group.add(spoke);
   }
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(.29,.025,8,32),chrome);
-  ring.position.x=side*.17;
-  ring.rotation.y=Math.PI/2;
-  group.add(ring);
   const hub=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.34,20),gold);
   hub.rotation.z=Math.PI/2;
   group.add(hub);
@@ -270,11 +259,6 @@ for(let i=0;i<4;i++){
 for(const side of [-1,1]){
  for(const z of [-.55,.65]){
   sideLights.push(lamp(body,side*1.16,1.05,z,z<0?0x176bff:0xff172c,.09));
- }
-}
-for(const side of [-1,1]){
- cube(body,.10,.09,2.05,side*1.18,.48,-.05,gold);
- for(const z of [-.65,.45]){
   const down=new THREE.Mesh(new THREE.ConeGeometry(.13,.35,16),new THREE.MeshBasicMaterial({color:0x79e8ff,transparent:true,opacity:.8}));
   down.position.set(side*1.18,.23,z);
   down.rotation.x=Math.PI;
@@ -284,23 +268,20 @@ for(const side of [-1,1]){
   body.add(beam);
   stepLights.push({bulb:down,glow:beam,mat:down.material});
  }
+ cube(body,.10,.09,2.05,side*1.18,.48,-.05,gold);
 }
 roofLights.push(lamp(body,-.55,2.48,-.15,0xff172c,.22));
 roofLights.push(lamp(body,.55,2.48,-.15,0x176bff,.22));
 
 let states={grille:true,lip:true,sides:true,steps:true,roof:true};
-let all=true;
-function setGroup(arr,on){
- arr.forEach(o=>{o.bulb.visible=on;o.glow.visible=on;});
-}
+function setGroup(arr,on){arr.forEach(o=>{o.bulb.visible=on;o.glow.visible=on;});}
 function refresh(){
  setGroup(grilleLights,states.grille);
  setGroup(lipLights,states.lip);
  setGroup(sideLights,states.sides);
  setGroup(stepLights,states.steps);
  setGroup(roofLights,states.roof);
- all=Object.values(states).every(Boolean);
- document.getElementById("status").textContent="Мигалки: "+(all?"все включены":"выбранный режим");
+ document.getElementById("status").textContent="Настройки подсветки обновлены";
 }
 function toggleGrille(){states.grille=!states.grille;refresh()}
 function toggleLip(){states.lip=!states.lip;refresh()}
@@ -308,8 +289,8 @@ function toggleSides(){states.sides=!states.sides;refresh()}
 function toggleSteps(){states.steps=!states.steps;refresh()}
 function toggleRoof(){states.roof=!states.roof;refresh()}
 function toggleAll(){
- all=!all;
- Object.keys(states).forEach(k=>states[k]=all);
+ const next=!Object.values(states).every(Boolean);
+ Object.keys(states).forEach(k=>states[k]=next);
  refresh();
 }
 
@@ -319,147 +300,144 @@ function raiseCar(){targetHeight=.48;document.getElementById("status").textConte
 function lowerCar(){targetHeight=-.22;document.getElementById("status").textContent="Кузов опускается"}
 function normalCar(){targetHeight=0;document.getElementById("status").textContent="Обычная высота"}
 
-// Осмотр салона и задней части
 function showInterior(){
  doorsOpen=true;
  camera.position.set(3.2,3.1,4.2);
  controls.target.set(0,1.55,.05);
- controls.update();
- document.getElementById("status").textContent="Осмотр салона Tiffany";
 }
 function showRear(){
  camera.position.set(4,3,-7);
  controls.target.set(0,1,0);
- controls.update();
- document.getElementById("status").textContent="Осмотр задней части G 63";
 }
 
-// ДЕМО-ЗВУК ДВИГАТЕЛЯ V8
-// Это синтезированный игровой звук, не оригинальная запись AMG.
+// ЗВУК И УПРАВЛЕНИЕ ОБОРОТАМИ
+// Демонстрационный синтезированный звук. Не оригинальная запись AMG.
 let audioCtx=null;
 let engineNodes=[];
 let engineMaster=null;
 let engineRunning=false;
-let rpmTimer=null;
+let gasPressed=false;
+let rpm=0;
+const idleRPM=850;
+const maxRPM=6500;
+
+const rpmDisplay=document.getElementById("rpm");
+const rpmFill=document.getElementById("rpmfill");
+const engineStatus=document.getElementById("engineStatus");
+const gasPedal=document.getElementById("gasPedal");
+
+function updateRPM(){
+ rpmDisplay.textContent=Math.round(rpm)+" RPM";
+ rpmFill.style.width=(rpm/maxRPM*100)+"%";
+}
 
 async function startEngine(){
- const AudioContextClass=window.AudioContext||window.webkitAudioContext;
- if(!AudioContextClass){
-  document.getElementById("engineStatus").textContent="ЗВУК НЕ ПОДДЕРЖИВАЕТСЯ";
+ const Audio=window.AudioContext||window.webkitAudioContext;
+ if(!Audio){
+  engineStatus.textContent="ЗВУК НЕ ПОДДЕРЖИВАЕТСЯ";
   return;
  }
- if(engineRunning){
-  document.getElementById("engineStatus").textContent="ДВИГАТЕЛЬ УЖЕ РАБОТАЕТ";
-  return;
- }
+ if(engineRunning)return;
  try{
-  if(!audioCtx) audioCtx=new AudioContextClass();
-  if(audioCtx.state==="suspended") await audioCtx.resume();
+  if(!audioCtx)audioCtx=new Audio();
+  if(audioCtx.state==="suspended")await audioCtx.resume();
 
   const now=audioCtx.currentTime;
   const filter=audioCtx.createBiquadFilter();
   filter.type="lowpass";
-  filter.frequency.setValueAtTime(420,now);
-  filter.Q.value=1.2;
+  filter.frequency.value=700;
+  const master=audioCtx.createGain();
+  master.gain.value=.0001;
+  filter.connect(master);
+  master.connect(audioCtx.destination);
 
-  engineMaster=audioCtx.createGain();
-  engineMaster.gain.setValueAtTime(.001,now);
-  engineMaster.gain.exponentialRampToValueAtTime(.20,now+1.1);
-  filter.connect(engineMaster);
-  engineMaster.connect(audioCtx.destination);
-
-  const baseTones=[42,84,126,168];
-  baseTones.forEach((hz,index)=>{
+  engineNodes=[];
+  [1,2,3,4].forEach((mult,i)=>{
    const osc=audioCtx.createOscillator();
-   const volume=audioCtx.createGain();
+   const gain=audioCtx.createGain();
    osc.type="sawtooth";
-   osc.frequency.setValueAtTime(hz,now);
-   osc.detune.value=(index-1.5)*5;
-   volume.gain.value=[.42,.22,.10,.045][index];
-   osc.connect(volume);
-   volume.connect(filter);
-   osc.start(now);
-   engineNodes.push({osc,volume,base:hz});
+   osc.frequency.value=35*mult;
+   gain.gain.value=[.36,.18,.08,.035][i];
+   osc.connect(gain);
+   gain.connect(filter);
+   osc.start();
+   engineNodes.push({osc,gain,mult});
   });
 
-  // Короткий звук прокрутки при запуске
-  const startOsc=audioCtx.createOscillator();
-  const startGain=audioCtx.createGain();
-  startOsc.type="sawtooth";
-  startOsc.frequency.setValueAtTime(65,now);
-  startOsc.frequency.exponentialRampToValueAtTime( thirty(),now+.65);
-  startGain.gain.setValueAtTime(.001,now);
-  startGain.gain.exponentialRampToValueAtTime(.18,now+.08);
-  startGain.gain.exponentialRampToValueAtTime(.001,now+.7);
-  startOsc.connect(startGain);
-  startGain.connect(audioCtx.destination);
-  startOsc.start(now);
-  startOsc.stop(now+.72);
-
+  master.gain.setTargetAtTime(.17,now,.45);
+  engineMaster=master;
   engineRunning=true;
-  document.getElementById("engineStatus").textContent="V8 ЗАПУЩЕН • РАБОТАЕТ НА ХОЛОСТЫХ";
-  let phase=0;
-  rpmTimer=setInterval(()=>{
-   if(!engineRunning)return;
-   phase+=.18;
-   engineNodes.forEach((node,i)=>{
-    const wobble=1+Math.sin(phase+i*.5)*.035;
-    node.osc.frequency.setTargetAtTime(node.base*wobble,audioCtx.currentTime,.08);
-   });
-  },100);
+  rpm=idleRPM;
+  engineStatus.textContent="V8 ЗАПУЩЕН • ХОЛОСТОЙ ХОД";
  }catch(e){
-  document.getElementById("engineStatus").textContent="НЕ УДАЛОСЬ ЗАПУСТИТЬ ЗВУК";
+  engineStatus.textContent="НЕ УДАЛОСЬ ЗАПУСТИТЬ ЗВУК";
  }
-}
-function thirty(){return 30}
-
-function revEngine(){
- if(!engineRunning||!audioCtx){
-  document.getElementById("engineStatus").textContent="СНАЧАЛА ЗАПУСТИ ДВИГАТЕЛЬ";
-  return;
- }
- const now=audioCtx.currentTime;
- engineNodes.forEach((node,i)=>{
-  const peak=node.base*2.15;
-  node.osc.frequency.cancelScheduledValues(now);
-  node.osc.frequency.setValueAtTime(node.base,now);
-  node.osc.frequency.exponentialRampToValueAtTime(peak,now+.45);
-  node.osc.frequency.exponentialRampToValueAtTime(node.base,now+1.45);
- });
- engineMaster.gain.cancelScheduledValues(now);
- engineMaster.gain.setValueAtTime(.20,now);
- engineMaster.gain.linearRampToValueAtTime(.32,now+.4);
- engineMaster.gain.linearRampToValueAtTime(.20,now+1.5);
- document.getElementById("engineStatus").textContent="V8 • ПЕРЕГАЗОВКА";
- setTimeout(()=>{
-  if(engineRunning)document.getElementById("engineStatus").textContent="V8 РАБОТАЕТ НА ХОЛОСТЫХ";
- },1600);
 }
 
 function stopEngine(){
+ gasPressed=false;
+ gasPedal.classList.remove("active");
  if(!engineRunning){
-  document.getElementById("engineStatus").textContent="ДВИГАТЕЛЬ ВЫКЛЮЧЕН";
+  engineStatus.textContent="ДВИГАТЕЛЬ ВЫКЛЮЧЕН";
   return;
  }
- const now=audioCtx.currentTime;
- engineMaster.gain.cancelScheduledValues(now);
- engineMaster.gain.setValueAtTime(Math.max(engineMaster.gain.value,.001),now);
- engineMaster.gain.exponentialRampToValueAtTime(.001,now+.65);
  engineRunning=false;
- clearInterval(rpmTimer);
+ if(engineMaster){
+  engineMaster.gain.setTargetAtTime(.0001,audioCtx.currentTime,.18);
+ }
  setTimeout(()=>{
-  engineNodes.forEach(node=>{
-   try{node.osc.stop()}catch(e){}
-  });
+  engineNodes.forEach(n=>{try{n.osc.stop()}catch(e){}});
   engineNodes=[];
-  if(engineMaster){
-   try{engineMaster.disconnect()}catch(e){}
-  }
-  document.getElementById("engineStatus").textContent="ДВИГАТЕЛЬ ВЫКЛЮЧЕН";
- },750);
+  if(engineMaster){try{engineMaster.disconnect()}catch(e){}}
+  engineMaster=null;
+  rpm=0;
+  updateRPM();
+  engineStatus.textContent="ДВИГАТЕЛЬ ВЫКЛЮЧЕН";
+ },900);
 }
 
-// Изменение размера
+function pressGas(e){
+ if(e)e.preventDefault();
+ if(!engineRunning){
+  engineStatus.textContent="СНАЧАЛА ЗАВЕДИ ДВИГАТЕЛЬ";
+  return;
+ }
+ gasPressed=true;
+ gasPedal.classList.add("active");
+ engineStatus.textContent="ГАЗ НАЖАТ • ОБОРОТЫ РАСТУТ";
+}
+function releaseGas(e){
+ if(e)e.preventDefault();
+ gasPressed=false;
+ gasPedal.classList.remove("active");
+ if(engineRunning)engineStatus.textContent="V8 • СБРОС ОБОРОТОВ";
+}
+gasPedal.addEventListener("pointerdown",pressGas);
+gasPedal.addEventListener("pointerup",releaseGas);
+gasPedal.addEventListener("pointercancel",releaseGas);
+gasPedal.addEventListener("lostpointercapture",releaseGas);
+
+function engineAnimation(){
+ if(engineRunning){
+  const target=gasPressed?maxRPM:idleRPM;
+  const speed=gasPressed?0.045:0.025;
+  rpm+=(target-rpm)*speed;
+  if(audioCtx&&engineNodes.length){
+   const base=35*(rpm/idleRPM);
+   engineNodes.forEach(n=>{
+    n.osc.frequency.setTargetAtTime(base*n.mult,audioCtx.currentTime,.045);
+   });
+   engineMaster.gain.setTargetAtTime(gasPressed?.25:.17,audioCtx.currentTime,.08);
+  }
+ }else{
+  rpm=0;
+ }
+ updateRPM();
+ requestAnimationFrame(engineAnimation);
+}
+engineAnimation();
+
+// Размер сцены
 function resize(){
  const el=document.getElementById("scene");
  const w=el.clientWidth,h=el.clientHeight;
@@ -477,8 +455,6 @@ function animate(){
  const target=doorsOpen?1:0;
  doorProgress+=(target-doorProgress)*.09;
  doors.forEach(({hinge,side})=>{hinge.rotation.y=-side*doorProgress;});
- const rolling=Math.sin(Date.now()*.001)*.10;
- wheels.forEach(w=>{w.rotation.x=rolling;});
  const blink=Math.floor(Date.now()/350)%2===0;
  [...grilleLights,...lipLights,...sideLights,...roofLights].forEach(o=>{
   if(o.bulb.visible){
