@@ -15,7 +15,7 @@ header p{color:#aaa;font-size:11px}
 .tag{color:#d9b45e;font-size:12px;margin:12px 0}
 #scene{height:390px;width:100%;border-radius:14px;overflow:hidden;background:#171923}
 .buttons,.siren-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-button{background:#171920;color:#f1d38b;border:1px solid #92743b;border-radius:9px;padding:13px 5px;font-weight:bold;font-size:12px}
+button{background:#171920;color:#f1d38b;border:1px solid #92743b;border-radius:9px;padding:13px 5px;font-weight:bold;font-size:12px;touch-action:none}
 button:active{background:#554323}
 .card{background:#14161d;border:1px solid #292b32;border-radius:12px;padding:14px;margin-top:12px}
 .card h3{color:#d9b45e;margin:0 0 8px}
@@ -23,8 +23,8 @@ button:active{background:#554323}
 .status{text-align:center;color:#bbb;font-size:12px;margin:12px}
 #rpm{font-size:25px;color:#d9b45e;text-align:center;font-weight:bold}
 .bar{height:12px;background:#292b32;border-radius:10px;overflow:hidden;margin:10px 0}
-#rpmBar{height:100%;width:13%;background:linear-gradient(90deg,#d9b45e,#ff563d)}
-.gas{width:100%;height:65px;font-size:17px;background:#30251a;border-color:#d9b45e;touch-action:none}
+#rpmBar{height:100%;width:0%;background:linear-gradient(90deg,#d9b45e,#ff563d)}
+.gas{width:100%;height:65px;font-size:17px;background:#30251a;border-color:#d9b45e}
 .siren-grid button{min-height:54px;font-size:14px}
 .siren-grid button.active{background:#60451d;color:white;border-color:#ffe09a}
 .small{font-size:11px;color:#888;line-height:1.5}
@@ -71,28 +71,30 @@ footer{text-align:center;color:#666;padding:20px;font-size:11px}
 
 <div class="card">
 <h3>HAZARD 7007 • ИГРОВОЙ ПУЛЬТ</h3>
-<p>Доступ по задумке: личный G 63 и автомобили охраны.</p>
+<p>Выбери автомобиль для игрового пульта.</p>
 <div class="buttons">
 <button onclick="selectCar('Личный Mercedes G 63')">МОЙ G 63</button>
 <button onclick="selectCar('Автомобили охраны GLE')">ОХРАНА GLE</button>
 </div>
 <div class="status" id="selectedCar">Выбран: личный Mercedes G 63</div>
+
 <div class="siren-grid">
-<button onclick="playSiren('WAIL',this)">WAIL</button>
-<button onclick="playSiren('YELP',this)">YELP</button>
-<button onclick="playSiren('HI-LO',this)">HI-LO</button>
-<button onclick="playSiren('PHASER',this)">PHASER</button>
-<button onclick="playSiren('MAN',this)">MAN</button>
-<button onclick="playSiren('HORN',this)">HORN</button>
-<button onclick="playSiren('RADIO',this)">RADIO</button>
-<button onclick="playSiren('PA',this)">ГРОМКАЯ СВЯЗЬ</button>
+<button onpointerdown="playSiren('WAIL',this)" onpointerup="stopSiren()" onpointerleave="stopSiren()" onpointercancel="stopSiren()">WAIL</button>
+<button onpointerdown="playSiren('YELP',this)" onpointerup="stopSiren()" onpointerleave="stopSiren()" onpointercancel="stopSiren()">YELP</button>
+<button onpointerdown="playSiren('HI-LO',this)" onpointerup="stopSiren()" onpointerleave="stopSiren()" onpointercancel="stopSiren()">HI-LO</button>
+<button onpointerdown="playSiren('PHASER',this)" onpointerup="stopSiren()" onpointerleave="stopSiren()" onpointercancel="stopSiren()">PHASER</button>
+<button onpointerdown="playSiren('MAN',this)" onpointerup="stopSiren()" onpointerleave="stopSiren()" onpointercancel="stopSiren()">MAN</button>
+<button onpointerdown="playSiren('HORN',this)" onpointerup="stopSiren()" onpointerleave="stopSiren()" onpointercancel="stopSiren()">HORN</button>
+<button onpointerdown="playSiren('RADIO',this)" onpointerup="stopSiren()" onpointerleave="stopSiren()" onpointercancel="stopSiren()">RADIO</button>
+<button onpointerdown="playSiren('PA',this)" onpointerup="stopSiren()" onpointerleave="stopSiren()" onpointercancel="stopSiren()">ГРОМКАЯ СВЯЗЬ</button>
 </div>
+
 <div class="buttons">
 <button onclick="stopSiren()">ВЫКЛЮЧИТЬ ЗВУК</button>
 <button onclick="toggleGameLights()">МИГАЛКИ ВКЛ / ВЫКЛ</button>
 </div>
 <div class="status" id="sirenStatus">Пульт выключен</div>
-<p class="small">Звуки здесь синтезированные игровые эффекты, не оригинальные аудиозаписи Hazard 7007 и не сигналы для дорог общего пользования.</p>
+<p class="small">Игровые синтезированные звуковые эффекты. Для оригинальных звуков Hazard 7007 потребуются сами аудиофайлы.</p>
 </div>
 
 <div class="card">
@@ -122,8 +124,7 @@ controls.maxDistance=13;
 controls.minDistance=3.5;
 scene.add(new THREE.HemisphereLight(0xffffff,0x303040,2));
 const sun=new THREE.DirectionalLight(0xffffff,2.2);
-sun.position.set(5,8,6);
-scene.add(sun);
+sun.position.set(5,8,6);scene.add(sun);
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x17191f}));
 floor.rotation.x=-Math.PI/2;floor.position.y=-.03;scene.add(floor);
 
@@ -139,7 +140,6 @@ function cube(parent,w,h,d,x,y,z,m){
  o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;
 }
 
-// Кузов, кабина и стёкла
 cube(body,2.15,.85,3.55,0,1.05,0,black);
 cube(body,1.95,.95,2.05,0,1.88,-.15,black);
 cube(body,2.18,.12,3.55,0,1.55,0,black);
@@ -154,8 +154,6 @@ for(const x of [-.78,.78]){
  cube(body,.29,.16,.04,x,1.48,1.95,glass);
 }
 cube(body,2.12,.13,.32,0,.57,1.91,black);
-
-// Задняя часть
 cube(body,2.1,.22,.18,0,.68,-1.84,chrome);
 cube(body,2.12,.65,.12,0,1.05,-1.83,black);
 cube(body,2.08,.12,.20,0,.65,-1.94,gold);
@@ -186,7 +184,7 @@ cube(body,.22,.06,.20,0,1.47,.36,gold);
 const steering=new THREE.Mesh(new THREE.TorusGeometry(.20,.025,10,28),carbon);
 steering.position.set(-.56,1.78,.72);body.add(steering);
 
-// Открывающиеся двери
+// Двери
 const doors=[];
 for(const side of [-1,1]){
  const hinge=new THREE.Group();hinge.position.set(side*1.04,1.47,.82);body.add(hinge);
@@ -218,7 +216,7 @@ for(const side of [-1,1]){
  }
 }
 
-// Декоративные огни
+// Мигалки
 const grilleLights=[],lipLights=[],sideLights=[],stepLights=[],roofLights=[];
 function lamp(parent,x,y,z,color,size=.075){
  const m=mat(color,0,.3,color);
@@ -271,7 +269,7 @@ function showRear(){
  camera.position.set(4,3,-7);controls.target.set(0,1,0);controls.update();
 }
 
-// Двигатель и педаль газа
+// Двигатель и газ
 let audioCtx=null,engineOsc=null,engineGain=null,engineOn=false,gasDown=false,rpm=0;
 function audioReady(){
  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
@@ -303,7 +301,7 @@ gasButton.addEventListener("pointerup",gasStop);
 gasButton.addEventListener("pointercancel",gasStop);
 gasButton.addEventListener("pointerleave",gasStop);
 
-// Игровой пульт: синтезированные звуковые эффекты
+// Пульт Hazard 7007 — удерживай кнопку
 let sirenOsc=null,sirenGain=null,sirenTimer=null,sirenMode="";
 let selected="Личный Mercedes G 63";
 function selectCar(name){
@@ -317,10 +315,12 @@ function stopSiren(){
  document.getElementById("sirenStatus").textContent="Пульт выключен";
 }
 function playSiren(mode,button){
+ if(sirenMode===mode)return;
  audioReady();stopSiren();sirenMode=mode;
  button.classList.add("active");
- document.getElementById("sirenStatus").textContent="Активен режим: "+mode+" • "+selected;
- sirenOsc=audioCtx.createOscillator();sirenGain=audioCtx.createGain();
+ document.getElementById("sirenStatus").textContent="Удерживается: "+mode+" • "+selected;
+ sirenOsc=audioCtx.createOscillator();
+ sirenGain=audioCtx.createGain();
  sirenOsc.type="square";sirenGain.gain.value=.035;
  sirenOsc.connect(sirenGain);sirenGain.connect(audioCtx.destination);
  let step=0;
@@ -330,16 +330,14 @@ function playSiren(mode,button){
   "HI-LO":[620,420],
   PHASER:[350,850,450,950],
   MAN:[500,700,500,700],
-  HORN:[180,180,180],
+  HORN:[180],
   RADIO:[900,0,700,0],
   PA:[440,0,440,0]
  };
  const tones=patterns[mode]||[440,660];
- sirenOsc.frequency.value=tones[0]||440;sirenOsc.start();
- if(mode==="HORN"){
-  sirenOsc.frequency.setValueAtTime(180,audioCtx.currentTime);
-  return;
- }
+ sirenOsc.frequency.value=tones[0]||440;
+ sirenOsc.start();
+ if(mode==="HORN")return;
  sirenTimer=setInterval(()=>{
   step=(step+1)%tones.length;
   const f=tones[step];
@@ -367,7 +365,7 @@ function animate(){
  rpm+=(targetRPM-rpm)*.07;
  if(engineOsc&&audioCtx){
   engineOsc.frequency.setTargetAtTime(45+rpm*.035,audioCtx.currentTime,.06);
-  engineGain.gain.setTargetAtTime(engineOn?.018+rpm/6500*.035:0,audioCtx.currentTime,.08);
+  engineGain.gain.setTargetAtTime(.018+rpm/6500*.035,audioCtx.currentTime,.08);
  }
  document.getElementById("rpm").textContent=Math.round(rpm)+" RPM";
  document.getElementById("rpmBar").style.width=(rpm/6500*100)+"%";
