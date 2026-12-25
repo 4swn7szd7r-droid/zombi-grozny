@@ -36,11 +36,9 @@ footer{text-align:center;color:#666;padding:20px;font-size:11px}
 <h1>ZOMBI GROZNY</h1>
 <p>∞ ZM OWNER / PRESIDENT</p>
 </header>
-
 <div class="panel">
 <div class="tag">МОЙ ЛИЧНЫЙ ГАРАЖ • OWNER EDITION</div>
 <div id="scene"></div>
-
 <div class="buttons">
 <button onclick="toggleDoors()">ОТКРЫТЬ / ЗАКРЫТЬ ДВЕРИ</button>
 <button onclick="showInterior()">ПОКАЗАТЬ САЛОН</button>
@@ -77,7 +75,6 @@ footer{text-align:center;color:#666;padding:20px;font-size:11px}
 <button onclick="selectCar('Автомобили охраны GLE')">ОХРАНА GLE</button>
 </div>
 <div class="status" id="selectedCar">Выбран: личный Mercedes G 63</div>
-
 <div class="siren-grid">
 <button onpointerdown="playSiren('WAIL',this)" onpointerup="stopSiren()" onpointerleave="stopSiren()" onpointercancel="stopSiren()">WAIL</button>
 <button onpointerdown="playSiren('YELP',this)" onpointerup="stopSiren()" onpointerleave="stopSiren()" onpointercancel="stopSiren()">YELP</button>
@@ -88,20 +85,19 @@ footer{text-align:center;color:#666;padding:20px;font-size:11px}
 <button onpointerdown="playSiren('RADIO',this)" onpointerup="stopSiren()" onpointerleave="stopSiren()" onpointercancel="stopSiren()">RADIO</button>
 <button onpointerdown="playSiren('PA',this)" onpointerup="stopSiren()" onpointerleave="stopSiren()" onpointercancel="stopSiren()">ГРОМКАЯ СВЯЗЬ</button>
 </div>
-
 <div class="buttons">
 <button onclick="stopSiren()">ВЫКЛЮЧИТЬ ЗВУК</button>
 <button onclick="toggleGameLights()">МИГАЛКИ ВКЛ / ВЫКЛ</button>
 </div>
 <div class="status" id="sirenStatus">Пульт выключен</div>
-<p class="small">Игровые синтезированные звуковые эффекты. Для оригинальных звуков Hazard 7007 потребуются сами аудиофайлы.</p>
+<p class="small">Игровые синтезированные звуковые эффекты.</p>
 </div>
 
 <div class="card">
 <h3>Mercedes-Benz G 63 AMG 6.3</h3>
 <p>2026 • Чёрный кузов • Золотые номера ZOMBI</p>
 <p>AMG-диски • Пневмоподвеска • Tiffany • Карбон</p>
-<p>Задние фонари • Четыре выхлопа • Запасное колесо</p>
+<p>Обновлённый передок • Задние фонари • Четыре выхлопа</p>
 </div>
 </div>
 <footer>ZOMBI GROZNY • OWNER GARAGE</footer>
@@ -135,31 +131,99 @@ const black=mat(0x08090c,.8,.25),glass=mat(0x050b13,.5,.12);
 const chrome=mat(0xb8bdc5,1,.2),tire=mat(0x090909,0,.9);
 const gold=mat(0xd6ad48,.8,.25),tiffany=mat(0x65dccc);
 const carbon=mat(0x151719,.65,.35),red=mat(0xff152c,0,.3,0x9b0010);
+const headlight=mat(0xe5f2ff,.3,.15,0x9dbfff);
+
 function cube(parent,w,h,d,x,y,z,m){
  const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
  o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;
 }
+function cylinder(parent,r1,r2,h,x,y,z,m,rotX=0,rotY=0,rotZ=0){
+ const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,32),m);
+ o.position.set(x,y,z);o.rotation.set(rotX,rotY,rotZ);parent.add(o);return o;
+}
 
+// Основной угловатый кузов G-Class
 cube(body,2.15,.85,3.55,0,1.05,0,black);
 cube(body,1.95,.95,2.05,0,1.88,-.15,black);
 cube(body,2.18,.12,3.55,0,1.55,0,black);
 cube(body,2.05,.10,2.15,0,2.38,-.15,black);
+
+// Капот с рельефом и боковыми линиями
+cube(body,1.92,.16,1.02,0,1.56,1.22,black);
+for(const x of [-.72,.72]){
+ cube(body,.055,.035,.92,x,1.66,1.20,chrome);
+ cube(body,.10,.10,.65,x*1.35,1.25,1.28,black);
+}
+
+// Стекла и стойки
 cube(body,1.78,.65,.045,0,1.98,.91,glass);
 cube(body,1.78,.62,.045,0,1.98,-1.19,glass);
-cube(body,1.7,.58,.12,0,1.1,1.82,chrome);
-cube(body,1.48,.42,.04,0,1.13,1.9,black);
-cube(body,.18,.38,.06,0,1.13,1.94,gold);
-for(const x of [-.78,.78]){
- cube(body,.38,.25,.13,x,1.48,1.87,chrome);
- cube(body,.29,.16,.04,x,1.48,1.95,glass);
+for(const x of [-.94,.94]){
+ cube(body,.09,.75,.10,x,1.98,-.15,black);
+ cube(body,.08,.72,.10,x,1.98,.72,black);
+ cube(body,.08,.72,.10,x,1.98,-1.05,black);
 }
-cube(body,2.12,.13,.32,0,.57,1.91,black);
+
+// Передняя решётка и вертикальные планки
+cube(body,1.62,.65,.12,0,1.22,1.91,black);
+cube(body,1.48,.48,.035,0,1.23,1.99,carbon);
+for(let i=0;i<9;i++){
+ const x=-.64+i*.16;
+ cube(body,.035,.43,.045,x,1.23,2.025,chrome);
+}
+cube(body,.12,.34,.07,0,1.23,2.06,gold);
+
+// Круглые фары и обрамление
+for(const x of [-.83,.83]){
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.23,.045,12,36),chrome);
+ ring.position.set(x,1.52,1.96);body.add(ring);
+ const lamp=new THREE.Mesh(new THREE.CircleGeometry(.18,32),headlight);
+ lamp.position.set(x,1.52,2.005);body.add(lamp);
+ const inner=new THREE.Mesh(new THREE.CircleGeometry(.075,24),glass);
+ inner.position.set(x,1.52,2.012);body.add(inner);
+ cube(body,.12,.16,.12,x,1.19,2.00,red);
+}
+
+// Бампер, нижняя защита и воздухозаборники
+cube(body,2.18,.22,.28,0,.70,1.91,chrome);
+cube(body,2.08,.14,.12,0,.56,2.03,black);
+cube(body,.65,.12,.10,-.65,.73,2.08,black);
+cube(body,.65,.12,.10,.65,.73,2.08,black);
+for(const x of [-.9,.9]){
+ cube(body,.22,.27,.25,x,.72,1.95,black);
+ cube(body,.12,.10,.08,x,.75,2.09,gold);
+}
+
+// Зеркала
+for(const x of [-1,1]){
+ cube(body,.20,.14,.24,x*1.08,1.85,.58,black);
+ cube(body,.17,.08,.19,x*1.14,1.88,.62,chrome);
+}
+
+// Боковые пороги и декоративные линии
+for(const side of [-1,1]){
+ cube(body,.10,.12,2.35,side*1.12,.50,-.05,chrome);
+ cube(body,.035,.05,2.20,side*1.17,.60,-.05,gold);
+ cube(body,.035,.30,1.15,side*1.09,1.05,-.10,chrome);
+}
+
+// Расширители колёсных арок
+for(const side of [-1,1]){
+ for(const z of [-1.18,1.15]){
+  const arch=new THREE.Mesh(new THREE.TorusGeometry(.56,.075,10,40),black);
+  arch.rotation.y=Math.PI/2;
+  arch.position.set(side*1.075,.62,z);
+  body.add(arch);
+ }
+}
+
+// Задняя часть, фонари, запаска и номер
 cube(body,2.1,.22,.18,0,.68,-1.84,chrome);
 cube(body,2.12,.65,.12,0,1.05,-1.83,black);
 cube(body,2.08,.12,.20,0,.65,-1.94,gold);
-for(const x of [-.78,.78]){
- cube(body,.38,.48,.12,x,1.43,-1.91,black);
- cube(body,.28,.34,.06,x,1.45,-1.99,red);
+for(const x of [-.82,.82]){
+ cube(body,.32,.48,.12,x,1.43,-1.91,black);
+ cube(body,.23,.35,.06,x,1.45,-1.99,red);
 }
 cube(body,.95,.90,.09,0,1.40,-1.92,black);
 const spare=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.22,40),tire);
@@ -167,8 +231,7 @@ spare.rotation.x=Math.PI/2;spare.position.set(0,1.42,-2.02);body.add(spare);
 cube(body,.78,.17,.035,0,.88,-2.02,gold);
 for(const side of [-1,1]){
  for(const z of [-1.77,-1.93]){
-  const ex=new THREE.Mesh(new THREE.CylinderGeometry(.105,.105,.25,24),chrome);
-  ex.rotation.x=Math.PI/2;ex.position.set(side*.68,.55,z);body.add(ex);
+  cylinder(body,.105,.105,.25,side*.68,.55,z,chrome,Math.PI/2);
  }
 }
 
@@ -216,7 +279,7 @@ for(const side of [-1,1]){
  }
 }
 
-// Мигалки
+// Игровые световые элементы
 const grilleLights=[],lipLights=[],sideLights=[],stepLights=[],roofLights=[];
 function lamp(parent,x,y,z,color,size=.075){
  const m=mat(color,0,.3,color);
@@ -226,12 +289,11 @@ function lamp(parent,x,y,z,color,size=.075){
  return {bulb,glow,mat:m};
 }
 for(let row=0;row<2;row++)for(let i=0;i<6;i++)
- grilleLights.push(lamp(body,-.62+i*.248,1+row*.19,1.99,(i+row)%2===0?0xff172c:0x176bff,.09));
+ grilleLights.push(lamp(body,-.62+i*.248,1+row*.19,2.08,(i+row)%2===0?0xff172c:0x176bff,.09));
 for(let i=0;i<4;i++)lipLights.push(lamp(body,-.72+i*.48,.61,2.10,i%2===0?0xff172c:0x176bff,.10));
 for(const side of [-1,1])for(const z of [-.55,.65])
  sideLights.push(lamp(body,side*1.16,1.05,z,z<0?0x176bff:0xff172c,.09));
 for(const side of [-1,1]){
- cube(body,.10,.09,2.05,side*1.18,.48,-.05,gold);
  for(const z of [-.65,.45]){
   const down=new THREE.Mesh(new THREE.ConeGeometry(.13,.35,16),new THREE.MeshBasicMaterial({color:0x79e8ff,transparent:true,opacity:.8}));
   down.position.set(side*1.18,.23,z);down.rotation.x=Math.PI;body.add(down);
@@ -301,7 +363,7 @@ gasButton.addEventListener("pointerup",gasStop);
 gasButton.addEventListener("pointercancel",gasStop);
 gasButton.addEventListener("pointerleave",gasStop);
 
-// Пульт Hazard 7007 — удерживай кнопку
+// Пульт Hazard 7007 — игровые звуковые эффекты
 let sirenOsc=null,sirenGain=null,sirenTimer=null,sirenMode="";
 let selected="Личный Mercedes G 63";
 function selectCar(name){
